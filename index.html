@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE VERDICT</title>
-
 <style>
 :root {
   --green: #b6ff00;
@@ -27,7 +26,11 @@ header {
   justify-content: space-between;
   align-items: center;
 }
-.logo { font-size: 24px; font-weight: 900; letter-spacing: 2px; }
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
 .logo span { color: var(--green); }
 button {
   cursor: pointer;
@@ -44,14 +47,20 @@ main {
   margin: auto;
   padding: 45px 20px;
 }
-.hero { text-align: center; padding: 35px 10px 50px; }
+.hero {
+  text-align: center;
+  padding: 35px 10px 50px;
+}
 .eyebrow {
   color: var(--green);
   font-size: 12px;
   letter-spacing: 3px;
   font-weight: bold;
 }
-h1 { font-size: clamp(42px, 8vw, 76px); margin: 15px 0; }
+h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  margin: 15px 0;
+}
 h1 span { color: var(--green); }
 .hero p { color: var(--muted); font-size: 17px; }
 .section-title {
@@ -61,11 +70,7 @@ h1 span { color: var(--green); }
   margin: 25px 0 15px;
 }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter {
-  background: #202520;
-  color: white;
-  border: 1px solid #303730;
-}
+.filter { background: #202520; color: white; border: 1px solid #303730; }
 .filter.active { border-color: var(--green); color: var(--green); }
 .case {
   background: var(--panel);
@@ -81,7 +86,13 @@ h1 span { color: var(--green); }
   color: var(--green);
   font-weight: bold;
   font-size: 13px;
-  margin: 18px 0;
+  margin: 18px 0 8px;
+}
+.verdict-reasoning {
+  color: #c4c9c1;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  font-size: 14px;
 }
 .vote-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .vote-row button { flex: 1; min-width: 100px; }
@@ -129,63 +140,64 @@ footer {
 </header>
 
 <main>
-  <section class="hero">
-    <div class="eyebrow">THE INTERNET IS THE JURY</div>
-    <h1>SETTLE IT.<br><span>DON'T ARGUE.</span></h1>
-    <p>Real situations. Honest opinions. One final verdict.</p>
-    <button class="primary" onclick="showForm()">LET THE PEOPLE DECIDE</button>
-  </section>
 
-  <section id="submission" class="form-panel hidden">
-    <h2>Submit your case.</h2>
-    <p class="meta">Keep it anonymous. Leave out names and identifying details.</p>
+<section class="hero">
+  <div class="eyebrow">THE INTERNET IS THE JURY</div>
+  <h1>SETTLE IT.<br><span>DON'T ARGUE.</span></h1>
+  <p>Real situations. Honest opinions. One final verdict.</p>
+  <button class="primary" onclick="showForm()">LET THE PEOPLE DECIDE</button>
+</section>
 
-    <form id="caseForm">
-      <label>Case title</label>
-      <input id="caseTitle" maxlength="100" required
-        placeholder="What's the disagreement?">
+<section id="submission" class="form-panel hidden">
+  <h2>Submit your case.</h2>
+  <p class="meta">Keep it anonymous. Leave out names and identifying details.</p>
 
-      <label>Category</label>
-      <select id="caseCategory">
-        <option>Relationships</option>
-        <option>Friends & Family</option>
-        <option>Workplace</option>
-        <option>Money</option>
-        <option>Everyday Life</option>
-      </select>
+  <form id="caseForm">
+    <label>Case title</label>
+    <input id="caseTitle" maxlength="100" required placeholder="What's the disagreement?">
 
-      <label>Tell us what happened</label>
-      <textarea id="caseStory" maxlength="2000" required
-        placeholder="Explain both sides as fairly as possible..."></textarea>
+    <label>Category</label>
+    <select id="caseCategory">
+      <option>Relationships</option>
+      <option>Friends &amp; Family</option>
+      <option>Workplace</option>
+      <option>Money</option>
+      <option>Everyday Life</option>
+    </select>
 
-      <button class="primary" type="submit">SUBMIT CASE</button>
-      <button class="secondary" type="button" onclick="hideForm()">CANCEL</button>
-    </form>
-  </section>
+    <label>Tell us what happened</label>
+    <textarea id="caseStory" maxlength="2000" required placeholder="Explain both sides as fairly as possible..."></textarea>
 
-  <div class="section-title">
-    <h2>THE PEOPLE'S COURT</h2>
-    <span class="meta">COMMUNITY CASES</span>
-  </div>
+    <button class="primary" type="submit">SUBMIT CASE</button>
+    <button class="secondary" type="button" onclick="hideForm()">CANCEL</button>
+  </form>
+</section>
 
-  <div class="filters">
-    <button class="filter active" onclick="filterCases('All',this)">All</button>
-    <button class="filter" onclick="filterCases('Relationships',this)">Relationships</button>
-    <button class="filter" onclick="filterCases('Friends & Family',this)">Friends & Family</button>
-    <button class="filter" onclick="filterCases('Workplace',this)">Workplace</button>
-    <button class="filter" onclick="filterCases('Money',this)">Money</button>
-    <button class="filter" onclick="filterCases('Everyday Life',this)">Everyday Life</button>
-  </div>
+<div class="section-title">
+  <h2>THE PEOPLE'S COURT</h2>
+  <span class="meta">COMMUNITY CASES</span>
+</div>
 
-  <div id="feed"></div>
+<div class="filters">
+  <button class="filter active" onclick="filterCases('All',this)">All</button>
+  <button class="filter" onclick="filterCases('Relationships',this)">Relationships</button>
+  <button class="filter" onclick="filterCases('Friends & Family',this)">Friends &amp; Family</button>
+  <button class="filter" onclick="filterCases('Workplace',this)">Workplace</button>
+  <button class="filter" onclick="filterCases('Money',this)">Money</button>
+  <button class="filter" onclick="filterCases('Everyday Life',this)">Everyday Life</button>
+</div>
+
+<div id="feed"></div>
+
 </main>
 
-<footer>THE VERDICT © 2026 · SETTLE IT. DON'T ARGUE ABOUT IT.</footer>
+<footer>
+  THE VERDICT © 2026 · SETTLE IT. DON'T ARGUE ABOUT IT.
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-// SUPABASE CONNECTION
 const SUPABASE_URL = "https://ypotbvrhvagymmrdsjwo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_hDIpItkdsHmkm3TFfE9WAg_3l14tXEW";
 
@@ -198,13 +210,14 @@ let verdictUserId = null;
 let activeCategory = "All";
 let cases = [];
 
-// SAMPLE CASES
 const starterCases = [
   {
     id: "sample-1",
     title: "Should I have to pay for a friend's cancellation?",
     category: "Friends & Family",
     story: "A friend booked a group activity and paid upfront. I had to cancel at the last minute because something came up. Now they want me to pay my full share. Am I wrong for refusing?",
+    ai_verdict: null,
+    ai_reasoning: null,
     votes: { nta: 12, yta: 8, both: 5 },
     sample: true
   },
@@ -213,12 +226,13 @@ const starterCases = [
     title: "Is checking your partner's phone ever acceptable?",
     category: "Relationships",
     story: "My partner left their phone unlocked. I saw a message that made me uncomfortable. I read the conversation. Now they're upset that I invaded their privacy.",
+    ai_verdict: null,
+    ai_reasoning: null,
     votes: { nta: 9, yta: 14, both: 7 },
     sample: true
   }
 ];
 
-// ANONYMOUS VISITOR LOGIN
 async function ensureAnonymousUser() {
   const { data: sessionData, error: sessionError } =
     await verdictSupabase.auth.getSession();
@@ -242,25 +256,26 @@ async function ensureAnonymousUser() {
   return verdictUserId;
 }
 
-// SHOW AND HIDE FORM
 function showForm() {
   document.getElementById("submission").classList.remove("hidden");
-  document.getElementById("submission").scrollIntoView({behavior:"smooth"});
+  document.getElementById("submission").scrollIntoView({ behavior: "smooth" });
 }
 
 function hideForm() {
   document.getElementById("submission").classList.add("hidden");
 }
 
-// FILTER CASES
 function filterCases(category, button) {
   activeCategory = category;
-  document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+
+  document.querySelectorAll(".filter").forEach(b =>
+    b.classList.remove("active")
+  );
+
   button.classList.add("active");
   render();
 }
 
-// DISPLAY CASES
 function render() {
   const feed = document.getElementById("feed");
 
@@ -293,24 +308,40 @@ function render() {
 
     const verdict = document.createElement("div");
     verdict.className = "verdict";
-    verdict.textContent = "AI JUDGE: NOT YET REVIEWED";
+
+    if (c.ai_verdict) {
+      verdict.textContent = "AI JUDGE: " + c.ai_verdict;
+    } else {
+      verdict.textContent = c.sample
+        ? "AI JUDGE: DEMO CASE"
+        : "AI JUDGE: NOT YET REVIEWED";
+    }
+
+    const reasoning = document.createElement("p");
+    reasoning.className = "verdict-reasoning";
+
+    if (c.ai_reasoning) {
+      reasoning.textContent = c.ai_reasoning;
+    } else if (!c.sample) {
+      reasoning.textContent =
+        "The AI Judge's explanation will appear here once the case has been reviewed.";
+    } else {
+      reasoning.textContent =
+        "This is a sample case to demonstrate community voting.";
+    }
 
     const buttons = document.createElement("div");
     buttons.className = "vote-row";
 
     [
-      ["nta","NOT THE A-HOLE"],
-      ["yta","YOU'RE THE A-HOLE"],
-      ["both","BOTH SIDES"]
-    ].forEach(([key,label]) => {
+      ["nta", "NOT THE A-HOLE"],
+      ["yta", "YOU'RE THE A-HOLE"],
+      ["both", "BOTH SIDES"]
+    ].forEach(([key, label]) => {
       const b = document.createElement("button");
       b.className = "secondary";
       b.textContent = label;
-
-      if (!c.sample && !verdictUserId) {
-        b.disabled = true;
-      }
-
+      if (!c.sample && !verdictUserId) b.disabled = true;
       b.onclick = () => vote(c.id, key);
       buttons.appendChild(b);
     });
@@ -327,12 +358,11 @@ function render() {
       "% · YTA " + ytaPercent +
       "% · BOTH " + bothPercent + "%";
 
-    card.append(meta, title, story, verdict, buttons, result);
+    card.append(meta, title, story, verdict, reasoning, buttons, result);
     feed.appendChild(card);
   });
 }
 
-// LOAD VOTES FROM DATABASE
 async function loadVotes() {
   const remoteCases = cases.filter(c => !c.sample);
 
@@ -356,17 +386,17 @@ async function loadVotes() {
 
   (data || []).forEach(v => {
     const c = remoteCases.find(item => item.id === v.case_id);
+
     if (c && c.votes[v.vote] !== undefined) {
       c.votes[v.vote]++;
     }
   });
 }
 
-// LOAD APPROVED CASES
 async function loadApprovedCases() {
   const { data, error } = await verdictSupabase
     .from("case_submissions")
-    .select("id,title,category,story,created_at")
+    .select("id,title,category,story,ai_verdict,ai_reasoning,created_at")
     .eq("status", "approved")
     .order("created_at", { ascending: false });
 
@@ -380,6 +410,8 @@ async function loadApprovedCases() {
     title: c.title,
     category: c.category,
     story: c.story,
+    ai_verdict: c.ai_verdict,
+    ai_reasoning: c.ai_reasoning,
     votes: { nta: 0, yta: 0, both: 0 },
     sample: false
   }));
@@ -390,7 +422,6 @@ async function loadApprovedCases() {
   render();
 }
 
-// COMMUNITY VOTING
 async function vote(caseId, choice) {
   if (!verdictUserId) {
     alert("Your anonymous visitor account is not ready. Please refresh.");
@@ -400,7 +431,6 @@ async function vote(caseId, choice) {
   const c = cases.find(item => item.id === caseId);
   if (!c) return;
 
-  // Sample cases are demonstrations only.
   if (c.sample) {
     c.votes[choice]++;
     render();
@@ -435,7 +465,6 @@ async function vote(caseId, choice) {
   await loadApprovedCases();
 }
 
-// SUBMIT CASE
 document.getElementById("caseForm").addEventListener("submit", async e => {
   e.preventDefault();
 
@@ -480,7 +509,6 @@ document.getElementById("caseForm").addEventListener("submit", async e => {
   hideForm();
 });
 
-// START APP
 async function startApp() {
   render();
 
