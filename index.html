@@ -248,15 +248,37 @@ function vote(id, choice) {
   save();
   render();
 }
-document.getElementById("caseForm").addEventListener("submit", e => {
+document.getElementById("caseForm").addEventListener("submit", async e => {
   e.preventDefault();
-  cases.unshift({
-    id: Date.now(),
-    title: document.getElementById("caseTitle").value.trim(),
-    category: document.getElementById("caseCategory").value,
-    story: document.getElementById("caseStory").value.trim(),
-    votes: {nta:0,yta:0,both:0}
-  });
+
+  const title = document.getElementById("caseTitle").value.trim();
+  const category = document.getElementById("caseCategory").value;
+  const story = document.getElementById("caseStory").value.trim();
+
+  if (!title || !story) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  const { data, error } = await window.verdictSupabase
+    .from("case_submissions")
+    .insert([{
+      title,
+      category,
+      story,
+      status: "pending"
+    }]);
+
+  if (error) {
+    console.error(error);
+    alert("Something went wrong. Please try again.");
+    return;
+  }
+
+  alert("Your case was submitted for review!");
+  e.target.reset();
+  hideForm();
+});
   save();
   e.target.reset();
   hideForm();
