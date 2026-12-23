@@ -201,6 +201,7 @@ footer {
 
     <div class="detail-votes">
       <h3>THE PEOPLE'S VERDICT</h3>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
       <div class="vote-row" id="detailVoteButtons"></div>
       <div class="vote-result" id="detailVoteResult"></div>
     </div>
@@ -551,12 +552,22 @@ async function vote(caseId,choice) {
   const buttons = document.querySelectorAll("#detailVoteButtons button");
   buttons.forEach(b => b.disabled = true);
 
-  const {data,error} = await verdictSupabase.functions.invoke(
+  const turnstileToken = document.querySelector(
+  '[name="cf-turnstile-response"]'
+)?.value;
+
+if (!turnstileToken) {
+  alert("Please complete the security check before voting.");
+  return;
+}
+
+const {data,error} = await verdictSupabase.functions.invoke(
   "cast-vote",
   {
     body: {
       case_id: caseId,
-      vote: choice
+      vote: choice,
+      turnstileToken: turnstileToken
     }
   }
 );
