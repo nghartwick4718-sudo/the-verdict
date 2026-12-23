@@ -14,158 +14,108 @@
 }
 * { box-sizing:border-box; }
 body {
-  margin:0;
-  background:var(--black);
-  color:white;
+  margin:0;background:var(--black);color:white;
   font-family:Arial,sans-serif;
 }
 header {
-  padding:22px 6%;
-  border-bottom:1px solid #252925;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
+  padding:22px 6%;border-bottom:1px solid #252925;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
 }
-.logo { font-size:24px;font-weight:900;letter-spacing:2px; }
-.logo span { color:var(--green); }
+.logo {font-size:24px;font-weight:900;letter-spacing:2px;}
+.logo span {color:var(--green);}
 button {
-  cursor:pointer;
-  border:0;
-  border-radius:7px;
-  padding:12px 18px;
-  font-weight:bold;
+  cursor:pointer;border:0;border-radius:7px;
+  padding:12px 18px;font-weight:bold;
 }
-button:disabled { opacity:.5;cursor:not-allowed; }
-.primary { background:var(--green);color:black; }
-.secondary { background:#252a25;color:white; }
-main { max-width:1050px;margin:auto;padding:45px 20px; }
-.hero { text-align:center;padding:35px 10px 50px; }
-.eyebrow {
-  color:var(--green);
-  font-size:12px;
-  letter-spacing:3px;
-  font-weight:bold;
-}
-h1 { font-size:clamp(42px,8vw,76px);margin:15px 0; }
-h1 span { color:var(--green); }
-.hero p { color:var(--muted);font-size:17px; }
+button:disabled {opacity:.5;cursor:not-allowed;}
+.primary {background:var(--green);color:black;}
+.secondary {background:#252a25;color:white;}
+main {max-width:1050px;margin:auto;padding:45px 20px;}
+.hero {text-align:center;padding:35px 10px 50px;}
+.eyebrow {color:var(--green);font-size:12px;letter-spacing:3px;font-weight:bold;}
+h1 {font-size:clamp(42px,8vw,76px);margin:15px 0;}
+h1 span {color:var(--green);}
+.hero p {color:var(--muted);font-size:17px;}
 .section-title {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:25px 0 15px;
-  gap:10px;
+  display:flex;justify-content:space-between;align-items:center;
+  margin:25px 0 15px;gap:10px;
 }
-.filters { display:flex;flex-wrap:wrap;gap:8px; }
-.filter { background:#202520;color:white;border:1px solid #303730; }
-.filter.active { border-color:var(--green);color:var(--green); }
+.filters {display:flex;flex-wrap:wrap;gap:8px;}
+.filter {background:#202520;color:white;border:1px solid #303730;}
+.filter.active {border-color:var(--green);color:var(--green);}
 .case {
-  background:var(--panel);
-  border:1px solid #292f29;
-  border-radius:12px;
-  padding:22px;
-  margin:15px 0;
+  background:var(--panel);border:1px solid #292f29;
+  border-radius:12px;padding:22px;margin:15px 0;
 }
-.case.clickable { cursor:pointer;transition:border-color .2s; }
-.case.clickable:hover { border-color:var(--green); }
-.meta { color:var(--muted);font-size:12px; }
-.case h3 { font-size:21px;margin:12px 0; }
-.case p { color:#c4c9c1;line-height:1.6; }
-.verdict {
-  color:var(--green);
-  font-weight:bold;
-  font-size:13px;
-  margin:18px 0 8px;
-}
-.verdict-reasoning {
-  color:#c4c9c1;
-  line-height:1.6;
-  margin:0 0 18px;
-  font-size:14px;
-}
-.vote-row { display:flex;gap:10px;flex-wrap:wrap; }
-.vote-row button { flex:1;min-width:100px; }
-.vote-result { color:var(--muted);font-size:13px;margin-top:12px; }
+.case.clickable {cursor:pointer;transition:border-color .2s;}
+.case.clickable:hover {border-color:var(--green);}
+.meta {color:var(--muted);font-size:12px;}
+.case h3 {font-size:21px;margin:12px 0;}
+.case p {color:#c4c9c1;line-height:1.6;}
+.verdict {color:var(--green);font-weight:bold;font-size:13px;margin:18px 0 8px;}
+.verdict-reasoning {color:#c4c9c1;line-height:1.6;margin:0 0 18px;font-size:14px;}
+.vote-row {display:flex;gap:10px;flex-wrap:wrap;}
+.vote-row button {flex:1;min-width:100px;}
+.vote-result {color:var(--muted);font-size:13px;margin-top:12px;}
 .form-panel,.detail-panel {
-  background:var(--panel);
-  border:1px solid #303730;
-  border-radius:12px;
-  padding:24px;
-  margin:25px 0;
+  background:var(--panel);border:1px solid #303730;
+  border-radius:12px;padding:24px;margin:25px 0;
 }
 input,textarea,select {
-  width:100%;
-  background:#090c09;
-  border:1px solid #363d36;
-  border-radius:7px;
-  padding:14px;
-  color:white;
-  margin:8px 0 17px;
-  font:inherit;
+  width:100%;background:#090c09;border:1px solid #363d36;
+  border-radius:7px;padding:14px;color:white;
+  margin:8px 0 17px;font:inherit;
 }
-textarea { min-height:120px;resize:vertical; }
-label { font-size:13px;color:#c4c9c1; }
-.hidden { display:none!important; }
+textarea {min-height:120px;resize:vertical;}
+label {font-size:13px;color:#c4c9c1;}
+.hidden {display:none!important;}
 .detail-story {
-  color:#e0e4dc;
-  font-size:17px;
-  line-height:1.8;
-  white-space:pre-wrap;
-  margin:24px 0;
+  color:#e0e4dc;font-size:17px;line-height:1.8;
+  white-space:pre-wrap;margin:24px 0;
 }
-.detail-actions { display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px; }
-.detail-actions button { flex:1; }
-.detail-title { font-size:clamp(27px,5vw,42px);line-height:1.2; }
-.detail-divider { border:0;border-top:1px solid #303730;margin:25px 0; }
+.detail-actions {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+.detail-actions button {flex:1;}
+.detail-title {font-size:clamp(27px,5vw,42px);line-height:1.2;}
+.detail-divider {border:0;border-top:1px solid #303730;margin:25px 0;}
 .detail-votes {
-  background:#090c09;
-  border:1px solid #303730;
-  border-radius:9px;
-  padding:18px;
-  margin-top:20px;
+  background:#090c09;border:1px solid #303730;
+  border-radius:9px;padding:18px;margin-top:20px;
 }
-.detail-votes h3 { margin-top:0; }
-.comment-section { margin-top:35px; }
-.comment-section h2 { font-size:24px; }
+.detail-votes h3 {margin-top:0;}
+.comment-section {margin-top:35px;}
+.comment-section h2 {font-size:24px;}
 .comment-form {
-  background:#090c09;
-  border:1px solid #303730;
-  border-radius:10px;
-  padding:18px;
-  margin:15px 0 25px;
+  background:#090c09;border:1px solid #303730;
+  border-radius:10px;padding:18px;margin:15px 0 25px;
 }
-.comment-form textarea { min-height:85px;margin-bottom:10px; }
+.comment-form textarea {min-height:85px;margin-bottom:10px;}
 .comment {
-  background:#141714;
-  border:1px solid #303730;
-  border-radius:9px;
-  padding:16px;
-  margin:12px 0;
+  background:#141714;border:1px solid #303730;
+  border-radius:9px;padding:16px;margin:12px 0;
 }
-.comment p { line-height:1.6;color:#e0e4dc;white-space:pre-wrap; }
-.comment-meta { color:var(--muted);font-size:12px; }
-.reply-button {
-  background:transparent;
-  color:var(--green);
-  padding:7px 0;
-  font-size:12px;
+.comment p {line-height:1.6;color:#e0e4dc;white-space:pre-wrap;}
+.comment-meta {color:var(--muted);font-size:12px;}
+.reply-button {background:transparent;color:var(--green);padding:7px 0;font-size:12px;}
+.reply-list {margin-left:20px;padding-left:14px;border-left:2px solid #414a39;}
+.replying-label {color:var(--green);font-size:12px;margin-bottom:8px;}
+.comment-reactions {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+.reaction-button {
+  background:#090c09;color:white;border:1px solid #414a39;
+  border-radius:20px;padding:7px 12px;font-size:14px;
 }
-.reply-list { margin-left:20px;padding-left:14px;border-left:2px solid #414a39; }
-.replying-label { color:var(--green);font-size:12px;margin-bottom:8px; }
+.reaction-button.selected {
+  border:1px solid var(--green);background:#263000;
+}
 footer {
-  border-top:1px solid #252925;
-  text-align:center;
-  color:var(--muted);
-  padding:30px;
-  font-size:12px;
+  border-top:1px solid #252925;text-align:center;
+  color:var(--muted);padding:30px;font-size:12px;
 }
 @media(max-width:600px) {
-  header { padding:18px; }
-  main { padding:25px 15px; }
-  .hero { padding:25px 5px 35px; }
-  .detail-panel { padding:17px; }
-  .reply-list { margin-left:8px;padding-left:10px; }
+  header {padding:18px;}
+  main {padding:25px 15px;}
+  .hero {padding:25px 5px 35px;}
+  .detail-panel {padding:17px;}
+  .reply-list {margin-left:8px;padding-left:10px;}
 }
 </style>
 </head>
@@ -611,7 +561,7 @@ async function vote(caseId,choice) {
   }
 }
 
-/* COMMENTS AND REPLIES */
+/* COMMENTS, REPLIES AND REACTIONS */
 
 async function loadComments(caseId) {
   const container = document.getElementById("commentsList");
@@ -634,10 +584,30 @@ async function loadComments(caseId) {
     return;
   }
 
-  renderComments(data || []);
+  const comments = data || [];
+
+  if(comments.length === 0) {
+    renderComments([],[]);
+    return;
+  }
+
+  const commentIds = comments.map(c => c.id);
+
+  const {data:reactions,error:reactionError} = await verdictSupabase
+    .from("comment_reactions")
+    .select("id,comment_id,user_id,reaction")
+    .in("comment_id",commentIds);
+
+  if(reactionError) {
+    console.error("Could not load reactions:",reactionError.message);
+    renderComments(comments,[]);
+    return;
+  }
+
+  renderComments(comments,reactions || []);
 }
 
-function renderComments(allComments) {
+function renderComments(allComments,allReactions=[]) {
   const container = document.getElementById("commentsList");
   container.innerHTML = "";
 
@@ -652,13 +622,20 @@ function renderComments(allComments) {
   }
 
   topLevel.forEach(comment => {
-    const commentBox = makeCommentElement(comment);
+    const commentReactions = allReactions.filter(r => r.comment_id === comment.id);
+    const commentBox = makeCommentElement(comment,true,commentReactions);
+
     const replies = allComments.filter(c => c.parent_id === comment.id);
 
     if(replies.length) {
       const replyList = document.createElement("div");
       replyList.className = "reply-list";
-      replies.forEach(reply => replyList.appendChild(makeCommentElement(reply,false)));
+
+      replies.forEach(reply => {
+        const replyReactions = allReactions.filter(r => r.comment_id === reply.id);
+        replyList.appendChild(makeCommentElement(reply,false,replyReactions));
+      });
+
       commentBox.appendChild(replyList);
     }
 
@@ -666,7 +643,7 @@ function renderComments(allComments) {
   });
 }
 
-function makeCommentElement(comment,allowReply=true) {
+function makeCommentElement(comment,allowReply=true,reactions=[]) {
   const box = document.createElement("div");
   box.className = "comment";
 
@@ -679,6 +656,35 @@ function makeCommentElement(comment,allowReply=true) {
 
   box.append(meta,body);
 
+  const reactionBar = document.createElement("div");
+  reactionBar.className = "comment-reactions";
+
+  const reactionOptions = [
+    {type:"like",emoji:"👍"},
+    {type:"love",emoji:"❤️"},
+    {type:"laugh",emoji:"😂"},
+    {type:"wow",emoji:"😮"}
+  ];
+
+  reactionOptions.forEach(option => {
+    const matching = reactions.filter(r => r.reaction === option.type);
+    const mine = matching.some(r => r.user_id === verdictUserId);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "reaction-button" + (mine ? " selected" : "");
+    button.textContent = option.emoji + " " + matching.length;
+    button.setAttribute("aria-label",option.type + " reaction, " + matching.length + " reactions");
+
+    button.addEventListener("click",() => {
+      toggleCommentReaction(comment.id,option.type);
+    });
+
+    reactionBar.appendChild(button);
+  });
+
+  box.appendChild(reactionBar);
+
   if(allowReply) {
     const replyButton = document.createElement("button");
     replyButton.className = "reply-button";
@@ -688,6 +694,58 @@ function makeCommentElement(comment,allowReply=true) {
   }
 
   return box;
+}
+
+async function toggleCommentReaction(commentId,reactionType) {
+  if(!verdictUserId) {
+    alert("Please wait while your anonymous account connects.");
+    return;
+  }
+
+  const {data:existing,error:lookupError} = await verdictSupabase
+    .from("comment_reactions")
+    .select("id,reaction")
+    .eq("comment_id",commentId)
+    .eq("user_id",verdictUserId)
+    .maybeSingle();
+
+  if(lookupError) {
+    console.error("Reaction lookup error:",lookupError.message);
+    alert("We couldn't update your reaction. Please try again.");
+    return;
+  }
+
+  let result;
+
+  if(existing && existing.reaction === reactionType) {
+    result = await verdictSupabase
+      .from("comment_reactions")
+      .delete()
+      .eq("id",existing.id);
+  } else if(existing) {
+    result = await verdictSupabase
+      .from("comment_reactions")
+      .update({reaction:reactionType})
+      .eq("id",existing.id);
+  } else {
+    result = await verdictSupabase
+      .from("comment_reactions")
+      .insert([{
+        comment_id:commentId,
+        user_id:verdictUserId,
+        reaction:reactionType
+      }]);
+  }
+
+  if(result.error) {
+    console.error("Reaction update error:",result.error.message);
+    alert("Your reaction could not be saved. Please try again.");
+    return;
+  }
+
+  if(currentCase) {
+    await loadComments(currentCase.id);
+  }
 }
 
 function startReply(commentId) {
