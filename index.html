@@ -125,6 +125,7 @@ footer {
   .reply-list {margin-left:8px;padding-left:10px;}
 }
 </style>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -158,6 +159,7 @@ footer {
       </select>
       <label>Tell us what happened</label>
       <textarea id="caseStory" maxlength="2000" required placeholder="Explain both sides as fairly as possible..."></textarea>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
       <button class="primary" type="submit">SUBMIT CASE</button>
       <button class="secondary" type="button" onclick="hideForm()">CANCEL</button>
     </form>
