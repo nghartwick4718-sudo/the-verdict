@@ -229,20 +229,31 @@ async function loadReports() {
       } else {
         content.textContent = "The reported case is no longer available.";
       }
-    } else if(report.target_type === "comment" && report.comment_id) {
-      const {data:commentData,error:commentError} = await db
-        .from("case_comments")
-        .select("id,comment,case_id")
-        .eq("id",report.comment_id)
-        .maybeSingle();
+} else if(report.target_type === "comment" && report.comment_id) {
+  const {data:commentData,error:commentError} = await db
+    .from("case_comments")
+    .select("id,comment,case_id")
+    .eq("id",report.comment_id)
+    .maybeSingle();
 
-      content.textContent = commentError
-        ? "Could not load the reported comment."
-        : commentData
-          ? commentData.comment
-          : "The reported comment is no longer available.";
-    }
+  if(commentError) {
+    content.textContent = "Could not load the reported comment.";
+  } else if(commentData) {
+    content.textContent = commentData.comment;
 
+    const removeButton = document.createElement("button");
+    removeButton.className = "danger";
+    removeButton.textContent = "REMOVE COMMENT";
+
+    removeButton.addEventListener("click",() =>
+      removeComment(report.id,commentData.id)
+    );
+
+    card.appendChild(removeButton);
+  } else {
+    content.textContent = "The reported comment is no longer available.";
+  }
+}
     const reviewedButton = document.createElement("button");
     reviewedButton.className = "primary";
     reviewedButton.textContent = "MARK REVIEWED";
