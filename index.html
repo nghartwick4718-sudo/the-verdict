@@ -30,6 +30,10 @@ button {
 button:disabled {opacity:.5;cursor:not-allowed;}
 .primary {background:var(--green);color:black;}
 .secondary {background:#252a25;color:white;}
+.report-button {
+  background:#252a25;color:#ffb4a8;
+  border:1px solid #57413d;padding:9px 13px;
+}
 main {max-width:1050px;margin:auto;padding:45px 20px;}
 .hero {text-align:center;padding:35px 10px 50px;}
 .eyebrow {color:var(--green);font-size:12px;letter-spacing:3px;font-weight:bold;}
@@ -106,6 +110,9 @@ label {font-size:13px;color:#c4c9c1;}
 .reaction-button.selected {
   border:1px solid var(--green);background:#263000;
 }
+.comment-tools {
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
 footer {
   border-top:1px solid #252925;text-align:center;
   color:var(--muted);padding:30px;font-size:12px;
@@ -177,6 +184,7 @@ footer {
   <div class="detail-actions">
     <button class="secondary" onclick="goHome()">← BACK TO CASES</button>
     <button class="primary" onclick="shareCurrentCase()">SHARE CASE ↗</button>
+    <button class="report-button hidden" id="reportCaseButton" onclick="reportCase()">⚑ REPORT CASE</button>
   </div>
 
   <section class="detail-panel">
@@ -444,6 +452,9 @@ function openCase(caseId,updateUrl=true) {
       ? "This is a sample case to demonstrate community voting."
       : "The AI Judge's explanation will appear here once the case has been reviewed.");
 
+  const reportButton = document.getElementById("reportCaseButton");
+  reportButton.classList.toggle("hidden",!!selected.sample);
+
   renderDetailVotes();
   cancelReply();
   loadComments(selected.id);
@@ -559,6 +570,95 @@ async function vote(caseId,choice) {
     currentCase = refreshed;
     openCase(caseId,false);
   }
+}
+
+/* REPORTING */
+
+const reportReasons = [
+  ["harassment","Harassment or bullying"],
+  ["personal_information","Personal information"],
+  ["threats","Threats or encouragement of violence"],
+  ["spam","Spam or misleading content"],
+  ["hate_or_abuse","Hate speech or abusive content"],
+  ["other","Something else"]
+];
+
+async function submitReport(targetType,targetId) {
+  if(!verdictUserId) {
+    alert("Your anonymous account is not ready. Please refresh and try again.");
+    return;
+  }
+
+  const reasonText = reportReasons
+    .map((item,index) => (index + 1) + ". " + item[1])
+    .join("\n");
+
+  const answer = prompt(
+    "WHY ARE YOU REPORTING THIS?\n\n" + reasonText +
+    "\n\nEnter the number for the reason:"
+  );
+
+  if(answer === null) return;
+
+  const selectedReason = reportReasons[Number(answer) - 1];
+
+  if(!selectedReason) {
+    alert("Please choose a valid reason from 1 to 6.");
+    return;
+  }
+
+  const details = prompt(
+    "OPTIONAL: Add a short explanation (500 characters maximum).\n\nLeave blank if you don't want to add details."
+  );
+
+  if(details === null) return;
+
+  const trimmedDetails = details.trim();
+
+  if(trimmedDetails.length > 500) {
+    alert("Your explanation must be 500 characters or less.");
+    return;
+  }
+
+  const report = {
+    reporter_id:verdictUserId,
+    target_type:targetType,
+    reason:selectedReason[0],
+    details:trimmedDetails || null
+  };
+
+  if(targetType === "case") {
+    report.case_id = targetId;
+  } else {
+    report.comment_id = targetId;
+  }
+
+  const {error} = await verdictSupabase
+    .from("content_reports")
+    .insert([report]);
+
+  if(error) {
+    console.error("Report submission error:",error.message);
+
+    if(error.code === "23505") {
+      alert("You've already reported this content. Thank you for helping keep THE VERDICT safe.");
+    } else {
+      alert("Your report could not be submitted. Please try again.");
+    }
+    return;
+  }
+
+  alert("Thank you. Your report has been submitted for review.");
+}
+
+function reportCase() {
+  if(!currentCase || currentCase.sample) return;
+  submitReport("case",currentCase.id);
+}
+
+function reportComment(commentId) {
+  if(!currentCase || currentCase.sample) return;
+  submitReport("comment",commentId);
 }
 
 /* COMMENTS, REPLIES AND REACTIONS */
@@ -685,13 +785,25 @@ function makeCommentElement(comment,allowReply=true,reactions=[]) {
 
   box.appendChild(reactionBar);
 
+  const tools = document.createElement("div");
+  tools.className = "comment-tools";
+
   if(allowReply) {
     const replyButton = document.createElement("button");
     replyButton.className = "reply-button";
     replyButton.textContent = "↳ REPLY";
     replyButton.addEventListener("click",() => startReply(comment.id));
-    box.appendChild(replyButton);
+    tools.appendChild(replyButton);
   }
+
+  const reportButton = document.createElement("button");
+  reportButton.className = "report-button";
+  reportButton.type = "button";
+  reportButton.textContent = "⚑ REPORT";
+  reportButton.addEventListener("click",() => reportComment(comment.id));
+  tools.appendChild(reportButton);
+
+  box.appendChild(tools);
 
   return box;
 }
