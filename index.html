@@ -25,6 +25,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 .logo {
   font-size: 24px;
@@ -68,6 +69,7 @@ h1 span { color: var(--green); }
   justify-content: space-between;
   align-items: center;
   margin: 25px 0 15px;
+  gap: 10px;
 }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter { background: #202520; color: white; border: 1px solid #303730; }
@@ -79,6 +81,8 @@ h1 span { color: var(--green); }
   padding: 22px;
   margin: 15px 0;
 }
+.case.clickable { cursor: pointer; transition: border-color .2s; }
+.case.clickable:hover { border-color: var(--green); }
 .meta { color: var(--muted); font-size: 12px; }
 .case h3 { font-size: 21px; margin: 12px 0; }
 .case p { color: #c4c9c1; line-height: 1.6; }
@@ -97,7 +101,7 @@ h1 span { color: var(--green); }
 .vote-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .vote-row button { flex: 1; min-width: 100px; }
 .vote-result { color: var(--muted); font-size: 13px; margin-top: 12px; }
-.form-panel {
+.form-panel, .detail-panel {
   background: var(--panel);
   border: 1px solid #303730;
   border-radius: 12px;
@@ -116,7 +120,38 @@ input, textarea, select {
 }
 textarea { min-height: 120px; resize: vertical; }
 label { font-size: 13px; color: #c4c9c1; }
-.hidden { display: none; }
+.hidden { display: none !important; }
+.detail-story {
+  color: #e0e4dc;
+  font-size: 17px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  margin: 24px 0;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.detail-actions button { flex: 1; }
+.detail-title {
+  font-size: clamp(27px, 5vw, 42px);
+  line-height: 1.2;
+}
+.detail-divider {
+  border: 0;
+  border-top: 1px solid #303730;
+  margin: 25px 0;
+}
+.detail-votes {
+  background: #090c09;
+  border: 1px solid #303730;
+  border-radius: 9px;
+  padding: 18px;
+  margin-top: 20px;
+}
+.detail-votes h3 { margin-top: 0; }
 footer {
   border-top: 1px solid #252925;
   text-align: center;
@@ -128,10 +163,10 @@ footer {
   header { padding: 18px; }
   main { padding: 25px 15px; }
   .hero { padding: 25px 5px 35px; }
+  .detail-panel { padding: 17px; }
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -141,53 +176,73 @@ footer {
 
 <main>
 
-<section class="hero">
-  <div class="eyebrow">THE INTERNET IS THE JURY</div>
-  <h1>SETTLE IT.<br><span>DON'T ARGUE.</span></h1>
-  <p>Real situations. Honest opinions. One final verdict.</p>
-  <button class="primary" onclick="showForm()">LET THE PEOPLE DECIDE</button>
-</section>
+<div id="homeView">
+  <section class="hero">
+    <div class="eyebrow">THE INTERNET IS THE JURY</div>
+    <h1>SETTLE IT.<br><span>DON'T ARGUE.</span></h1>
+    <p>Real situations. Honest opinions. One final verdict.</p>
+    <button class="primary" onclick="showForm()">LET THE PEOPLE DECIDE</button>
+  </section>
 
-<section id="submission" class="form-panel hidden">
-  <h2>Submit your case.</h2>
-  <p class="meta">Keep it anonymous. Leave out names and identifying details.</p>
+  <section id="submission" class="form-panel hidden">
+    <h2>Submit your case.</h2>
+    <p class="meta">Keep it anonymous. Leave out names and identifying details.</p>
+    <form id="caseForm">
+      <label>Case title</label>
+      <input id="caseTitle" maxlength="100" required placeholder="What's the disagreement?">
+      <label>Category</label>
+      <select id="caseCategory">
+        <option>Relationships</option>
+        <option>Friends &amp; Family</option>
+        <option>Workplace</option>
+        <option>Money</option>
+        <option>Everyday Life</option>
+      </select>
+      <label>Tell us what happened</label>
+      <textarea id="caseStory" maxlength="2000" required placeholder="Explain both sides as fairly as possible..."></textarea>
+      <button class="primary" type="submit">SUBMIT CASE</button>
+      <button class="secondary" type="button" onclick="hideForm()">CANCEL</button>
+    </form>
+  </section>
 
-  <form id="caseForm">
-    <label>Case title</label>
-    <input id="caseTitle" maxlength="100" required placeholder="What's the disagreement?">
+  <div class="section-title">
+    <h2>THE PEOPLE'S COURT</h2>
+    <span class="meta">COMMUNITY CASES</span>
+  </div>
 
-    <label>Category</label>
-    <select id="caseCategory">
-      <option>Relationships</option>
-      <option>Friends &amp; Family</option>
-      <option>Workplace</option>
-      <option>Money</option>
-      <option>Everyday Life</option>
-    </select>
+  <div class="filters">
+    <button class="filter active" onclick="filterCases('All',this)">All</button>
+    <button class="filter" onclick="filterCases('Relationships',this)">Relationships</button>
+    <button class="filter" onclick="filterCases('Friends & Family',this)">Friends &amp; Family</button>
+    <button class="filter" onclick="filterCases('Workplace',this)">Workplace</button>
+    <button class="filter" onclick="filterCases('Money',this)">Money</button>
+    <button class="filter" onclick="filterCases('Everyday Life',this)">Everyday Life</button>
+  </div>
 
-    <label>Tell us what happened</label>
-    <textarea id="caseStory" maxlength="2000" required placeholder="Explain both sides as fairly as possible..."></textarea>
-
-    <button class="primary" type="submit">SUBMIT CASE</button>
-    <button class="secondary" type="button" onclick="hideForm()">CANCEL</button>
-  </form>
-</section>
-
-<div class="section-title">
-  <h2>THE PEOPLE'S COURT</h2>
-  <span class="meta">COMMUNITY CASES</span>
+  <div id="feed"></div>
 </div>
 
-<div class="filters">
-  <button class="filter active" onclick="filterCases('All',this)">All</button>
-  <button class="filter" onclick="filterCases('Relationships',this)">Relationships</button>
-  <button class="filter" onclick="filterCases('Friends & Family',this)">Friends &amp; Family</button>
-  <button class="filter" onclick="filterCases('Workplace',this)">Workplace</button>
-  <button class="filter" onclick="filterCases('Money',this)">Money</button>
-  <button class="filter" onclick="filterCases('Everyday Life',this)">Everyday Life</button>
+<div id="detailView" class="hidden">
+  <div class="detail-actions">
+    <button class="secondary" onclick="goHome()">← BACK TO CASES</button>
+    <button class="primary" onclick="shareCurrentCase()">SHARE CASE ↗</button>
+  </div>
+  <section class="detail-panel">
+    <div class="meta" id="detailCategory"></div>
+    <h1 class="detail-title" id="detailTitle"></h1>
+    <hr class="detail-divider">
+    <h3>THE STORY</h3>
+    <div class="detail-story" id="detailStory"></div>
+    <hr class="detail-divider">
+    <div class="verdict" id="detailVerdict"></div>
+    <p class="verdict-reasoning" id="detailReasoning"></p>
+    <div class="detail-votes">
+      <h3>THE PEOPLE'S VERDICT</h3>
+      <div class="vote-row" id="detailVoteButtons"></div>
+      <div class="vote-result" id="detailVoteResult"></div>
+    </div>
+  </section>
 </div>
-
-<div id="feed"></div>
 
 </main>
 
@@ -196,7 +251,6 @@ footer {
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL = "https://ypotbvrhvagymmrdsjwo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_hDIpItkdsHmkm3TFfE9WAg_3l14tXEW";
@@ -209,6 +263,7 @@ const verdictSupabase = window.supabase.createClient(
 let verdictUserId = null;
 let activeCategory = "All";
 let cases = [];
+let currentCase = null;
 
 const starterCases = [
   {
@@ -241,7 +296,6 @@ async function ensureAnonymousUser() {
 
   if (sessionData.session) {
     verdictUserId = sessionData.session.user.id;
-    console.log("Existing visitor session:", verdictUserId);
     return verdictUserId;
   }
 
@@ -249,10 +303,7 @@ async function ensureAnonymousUser() {
     await verdictSupabase.auth.signInAnonymously();
 
   if (error) throw error;
-
   verdictUserId = data.user.id;
-  console.log("New anonymous visitor:", verdictUserId);
-
   return verdictUserId;
 }
 
@@ -267,18 +318,15 @@ function hideForm() {
 
 function filterCases(category, button) {
   activeCategory = category;
-
   document.querySelectorAll(".filter").forEach(b =>
     b.classList.remove("active")
   );
-
   button.classList.add("active");
   render();
 }
 
 function render() {
   const feed = document.getElementById("feed");
-
   const filtered = cases.filter(c =>
     activeCategory === "All" || c.category === activeCategory
   );
@@ -292,9 +340,11 @@ function render() {
 
   filtered.forEach(c => {
     const total = c.votes.nta + c.votes.yta + c.votes.both;
-
     const card = document.createElement("article");
-    card.className = "case";
+    card.className = "case clickable";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "Open case: " + c.title);
 
     const meta = document.createElement("div");
     meta.className = "meta";
@@ -304,68 +354,38 @@ function render() {
     title.textContent = c.title;
 
     const story = document.createElement("p");
-    story.textContent = c.story;
+    story.textContent = c.story.length > 180
+      ? c.story.slice(0, 180) + "…"
+      : c.story;
 
     const verdict = document.createElement("div");
     verdict.className = "verdict";
-
-    if (c.ai_verdict) {
-      verdict.textContent = "AI JUDGE: " + c.ai_verdict;
-    } else {
-      verdict.textContent = c.sample
+    verdict.textContent = c.ai_verdict
+      ? "AI JUDGE: " + c.ai_verdict
+      : c.sample
         ? "AI JUDGE: DEMO CASE"
         : "AI JUDGE: NOT YET REVIEWED";
-    }
-
-    const reasoning = document.createElement("p");
-    reasoning.className = "verdict-reasoning";
-
-    if (c.ai_reasoning) {
-      reasoning.textContent = c.ai_reasoning;
-    } else if (!c.sample) {
-      reasoning.textContent =
-        "The AI Judge's explanation will appear here once the case has been reviewed.";
-    } else {
-      reasoning.textContent =
-        "This is a sample case to demonstrate community voting.";
-    }
-
-    const buttons = document.createElement("div");
-    buttons.className = "vote-row";
-
-    [
-      ["nta", "NOT THE A-HOLE"],
-      ["yta", "YOU'RE THE A-HOLE"],
-      ["both", "BOTH SIDES"]
-    ].forEach(([key, label]) => {
-      const b = document.createElement("button");
-      b.className = "secondary";
-      b.textContent = label;
-      if (!c.sample && !verdictUserId) b.disabled = true;
-      b.onclick = () => vote(c.id, key);
-      buttons.appendChild(b);
-    });
 
     const result = document.createElement("div");
     result.className = "vote-result";
+    result.textContent = total + " community votes · OPEN CASE →";
 
-    const ntaPercent = total ? Math.round(c.votes.nta / total * 100) : 0;
-    const ytaPercent = total ? Math.round(c.votes.yta / total * 100) : 0;
-    const bothPercent = total ? Math.round(c.votes.both / total * 100) : 0;
+    card.append(meta, title, story, verdict, result);
 
-    result.textContent =
-      total + " votes · NTA " + ntaPercent +
-      "% · YTA " + ytaPercent +
-      "% · BOTH " + bothPercent + "%";
+    card.addEventListener("click", () => openCase(c.id));
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openCase(c.id);
+      }
+    });
 
-    card.append(meta, title, story, verdict, reasoning, buttons, result);
     feed.appendChild(card);
   });
 }
 
 async function loadVotes() {
   const remoteCases = cases.filter(c => !c.sample);
-
   if (!remoteCases.length) return;
 
   const caseIds = remoteCases.map(c => c.id);
@@ -386,10 +406,7 @@ async function loadVotes() {
 
   (data || []).forEach(v => {
     const c = remoteCases.find(item => item.id === v.case_id);
-
-    if (c && c.votes[v.vote] !== undefined) {
-      c.votes[v.vote]++;
-    }
+    if (c && c.votes[v.vote] !== undefined) c.votes[v.vote]++;
   });
 }
 
@@ -420,6 +437,131 @@ async function loadApprovedCases() {
 
   await loadVotes();
   render();
+
+  const caseId = new URLSearchParams(window.location.search).get("case");
+  if (caseId) {
+    openCase(caseId, false);
+  } else {
+    showHome();
+  }
+}
+
+function showHome() {
+  document.getElementById("homeView").classList.remove("hidden");
+  document.getElementById("detailView").classList.add("hidden");
+  currentCase = null;
+  document.title = "THE VERDICT";
+}
+
+function openCase(caseId, updateUrl = true) {
+  const selected = cases.find(c => String(c.id) === String(caseId));
+
+  if (!selected) {
+    alert("This case could not be found. It may have been removed or is not approved.");
+    return;
+  }
+
+  currentCase = selected;
+
+  if (updateUrl) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("case", selected.id);
+    window.history.pushState({}, "", url);
+  }
+
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("detailView").classList.remove("hidden");
+
+  document.getElementById("detailCategory").textContent =
+    "ANONYMOUS · " + selected.category;
+
+  document.getElementById("detailTitle").textContent = selected.title;
+  document.getElementById("detailStory").textContent = selected.story;
+
+  document.getElementById("detailVerdict").textContent =
+    selected.ai_verdict
+      ? "AI JUDGE: " + selected.ai_verdict
+      : selected.sample
+        ? "AI JUDGE: DEMO CASE"
+        : "AI JUDGE: NOT YET REVIEWED";
+
+  document.getElementById("detailReasoning").textContent =
+    selected.ai_reasoning ||
+    (selected.sample
+      ? "This is a sample case to demonstrate community voting."
+      : "The AI Judge's explanation will appear here once the case has been reviewed.");
+
+  renderDetailVotes();
+  document.title = selected.title + " | THE VERDICT";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("case");
+  window.history.pushState({}, "", url);
+  showHome();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function shareCurrentCase() {
+  if (!currentCase) return;
+
+  const shareUrl = window.location.href;
+  const shareData = {
+    title: currentCase.title + " | THE VERDICT",
+    text: "What's your verdict? Read this case on THE VERDICT.",
+    url: shareUrl
+  };
+
+  if (navigator.share) {
+    navigator.share(shareData).catch(error => {
+      if (error.name !== "AbortError") copyShareLink(shareUrl);
+    });
+  } else {
+    copyShareLink(shareUrl);
+  }
+}
+
+async function copyShareLink(url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    alert("Case link copied! You can now share it.");
+  } catch (error) {
+    window.prompt("Copy this case link:", url);
+  }
+}
+
+function renderDetailVotes() {
+  if (!currentCase) return;
+
+  const c = currentCase;
+  const total = c.votes.nta + c.votes.yta + c.votes.both;
+
+  const buttons = document.getElementById("detailVoteButtons");
+  buttons.innerHTML = "";
+
+  [
+    ["nta", "NOT THE A-HOLE"],
+    ["yta", "YOU'RE THE A-HOLE"],
+    ["both", "BOTH SIDES"]
+  ].forEach(([key, label]) => {
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.textContent = label;
+    button.disabled = !c.sample && !verdictUserId;
+    button.addEventListener("click", () => vote(c.id, key));
+    buttons.appendChild(button);
+  });
+
+  const ntaPercent = total ? Math.round(c.votes.nta / total * 100) : 0;
+  const ytaPercent = total ? Math.round(c.votes.yta / total * 100) : 0;
+  const bothPercent = total ? Math.round(c.votes.both / total * 100) : 0;
+
+  document.getElementById("detailVoteResult").textContent =
+    total + " votes · NTA " + ntaPercent +
+    "% · YTA " + ytaPercent +
+    "% · BOTH " + bothPercent + "%";
 }
 
 async function vote(caseId, choice) {
@@ -434,10 +576,11 @@ async function vote(caseId, choice) {
   if (c.sample) {
     c.votes[choice]++;
     render();
+    if (currentCase && currentCase.id === caseId) renderDetailVotes();
     return;
   }
 
-  const buttons = document.querySelectorAll(".vote-row button");
+  const buttons = document.querySelectorAll("#detailVoteButtons button");
   buttons.forEach(b => b.disabled = true);
 
   const { error } = await verdictSupabase
@@ -457,12 +600,18 @@ async function vote(caseId, choice) {
       alert("Your vote could not be saved. Please try again.");
     }
 
-    buttons.forEach(b => b.disabled = false);
+    renderDetailVotes();
     return;
   }
 
   alert("Your vote has been counted!");
   await loadApprovedCases();
+
+  const refreshed = cases.find(item => item.id === caseId);
+  if (refreshed) {
+    currentCase = refreshed;
+    openCase(caseId, false);
+  }
 }
 
 document.getElementById("caseForm").addEventListener("submit", async e => {
@@ -507,6 +656,15 @@ document.getElementById("caseForm").addEventListener("submit", async e => {
   alert("Your case was submitted for review!");
   e.target.reset();
   hideForm();
+});
+
+window.addEventListener("popstate", () => {
+  const caseId = new URLSearchParams(window.location.search).get("case");
+  if (caseId) {
+    openCase(caseId, false);
+  } else {
+    showHome();
+  }
 });
 
 async function startApp() {
