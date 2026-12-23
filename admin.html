@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE VERDICT | Admin</title>
+<style>
+:root {
+  --green:#b6ff00;
+  --black:#080a08;
+  --panel:#141714;
+  --muted:#92998f;
+}
+* {box-sizing:border-box;}
+body {
+  margin:0;
+  background:var(--black);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px 6%;
+  border-bottom:1px solid #252925;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {font-size:23px;font-weight:900;letter-spacing:2px;}
+.logo span {color:var(--green);}
+main {max-width:1000px;margin:auto;padding:35px 20px;}
+h1 {font-size:32px;}
+.muted {color:var(--muted);line-height:1.5;}
+.panel {
+  background:var(--panel);
+  border:1px solid #303730;
+  border-radius:12px;
+  padding:22px;
+  margin:18px 0;
+}
+.report {
+  background:#090c09;
+  border:1px solid #343b34;
+  border-radius:9px;
+  padding:18px;
+  margin:16px 0;
+}
+.report h3 {margin:8px 0;}
+.report p {line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;}
+.meta {font-size:12px;color:var(--muted);}
+.content {
+  background:#141714;
+  padding:14px;
+  border-radius:7px;
+  margin:12px 0;
+}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:7px;
+  padding:11px 15px;
+  font-weight:bold;
+  margin:5px 5px 5px 0;
+}
+.primary {background:var(--green);color:black;}
+.secondary {background:#303730;color:white;}
+.danger {background:#642d2d;color:white;}
+.hidden {display:none!important;}
+#message {line-height:1.6;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">THE <span>VERDICT.</span></div>
+  <button class="secondary" onclick="location.href='/'">PUBLIC SITE</button>
+</header>
+
+<main>
+  <h1>ADMIN MODERATION</h1>
+  <p class="muted">Private report review and community moderation.</p>
+
+  <section class="panel">
+    <div id="message">Checking administrator access...</div>
+    <button id="refreshButton" class="primary hidden" onclick="loadReports()">
+      REFRESH REPORTS
+    </button>
+  </section>
+
+  <section id="reportsArea" class="hidden">
+    <h2>SUBMITTED REPORTS</h2>
+    <div id="reportsList"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ypotbvrhvagymmrdsjwo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hDIpItkdsHmkm3TFfE9WAg_3l14tXEW";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let adminUserId = null;
+
+function showMessage(message) {
+  document.getElementById("message").textContent = message;
+}
+
+async function checkAdmin() {
+  showMessage("Checking administrator access...");
+
+  const {data,error} = await db.auth.getSession();
+
+  if(error || !data.session) {
+    showMessage(
+      "No active visitor session found. Open THE VERDICT in the same browser where you created your admin account, then return to /admin.html."
+    );
+    return;
+  }
+
+  adminUserId = data.session.user.id;
+
+  const {data:admin,error:adminError} = await db
+    .from("app_admins")
+    .select("user_id")
+    .eq("user_id",adminUserId)
+    .maybeSingle();
+
+  if(adminError) {
+    console.error(adminError);
+    showMessage("Could not verify admin access. Please refresh.");
+    return;
+  }
+
+  if(!admin) {
+    showMessage(
+      "ACCESS DENIED. This visitor account is not on the administrator list. Make sure you are using the same browser account that was added as an admin."
+    );
+    return;
+  }
+
+  showMessage("Administrator access verified.");
+  document.getElementById("refreshButton").classList.remove("hidden");
+  document.getElementById("reportsArea").classList.remove("hidden");
+
+  await loadReports();
+}
+
+async function loadReports() {
+  const list = document.getElementById("reportsList");
+  list.textContent = "Loading reports...";
+
+  const {data:reports,error} = await db
+    .from("content_reports")
+    .select("id,target_type,case_id,comment_id,reason,details,status,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    console.error(error);
+    list.textContent = "Could not load reports. Check the Supabase permissions.";
+    return;
+  }
+
+  const pending = (reports || []).filter(r => r.status === "pending");
+
+  if(pending.length === 0) {
+    list.textContent = "No pending reports. You're all caught up!";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  for(const report of pending) {
+    const card = document.createElement("article");
+    card.className = "report";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      report.target_type.toUpperCase() + " REPORT";
+
+    const info = document.createElement("div");
+    info.className = "meta";
+    info.textContent =
+      "Submitted: " + new Date(report.created_at).toLocaleString();
+
+    const reason = document.createElement("p");
+    reason.textContent = "Reason: " + report.reason.replaceAll("_"," ");
+
+    const details = document.createElement("p");
+    details.textContent = "Additional details: " + (report.details || "None provided");
+
+    const content = document.createElement("div");
+    content.className = "content";
+
+    if(report.target_type === "case" && report.case_id) {
+      const {data:caseData,error:caseError} = await db
+        .from("case_submissions")
+        .select("id,title,story,status")
+        .eq("id",report.case_id)
+        .maybeSingle();
+
+      if(caseError) {
+        content.textContent = "Could not load the reported case.";
+      } else if(caseData) {
+        const title = document.createElement("strong");
+        title.textContent = caseData.title;
+
+        const story = document.createElement("p");
+        story.textContent = caseData.story;
+
+        const status = document.createElement("div");
+        status.className = "meta";
+        status.textContent = "Case status: " + caseData.status;
+
+        content.append(title,story,status);
+
+        if(caseData.status === "approved") {
+          const rejectButton = document.createElement("button");
+          rejectButton.className = "danger";
+          rejectButton.textContent = "REJECT CASE";
+          rejectButton.addEventListener("click",() =>
+            rejectCase(report.id,caseData.id)
+          );
+          card.appendChild(rejectButton);
+        }
+      } else {
+        content.textContent = "The reported case is no longer available.";
+      }
+    } else if(report.target_type === "comment" && report.comment_id) {
+      const {data:commentData,error:commentError} = await db
+        .from("case_comments")
+        .select("id,comment,case_id")
+        .eq("id",report.comment_id)
+        .maybeSingle();
+
+      content.textContent = commentError
+        ? "Could not load the reported comment."
+        : commentData
+          ? commentData.comment
+          : "The reported comment is no longer available.";
+    }
+
+    const reviewedButton = document.createElement("button");
+    reviewedButton.className = "primary";
+    reviewedButton.textContent = "MARK REVIEWED";
+    reviewedButton.addEventListener("click",() =>
+      updateReport(report.id,"reviewed")
+    );
+
+    const dismissButton = document.createElement("button");
+    dismissButton.className = "secondary";
+    dismissButton.textContent = "DISMISS REPORT";
+    dismissButton.addEventListener("click",() =>
+      updateReport(report.id,"dismissed")
+    );
+
+    card.append(
+      heading,
+      info,
+      reason,
+      details,
+      content,
+      reviewedButton,
+      dismissButton
+    );
+
+    list.appendChild(card);
+  }
+}
+
+async function updateReport(reportId,newStatus) {
+  const {error} = await db
+    .from("content_reports")
+    .update({status:newStatus})
+    .eq("id",reportId);
+
+  if(error) {
+    console.error(error);
+    alert("Could not update this report. Please try again.");
+    return;
+  }
+
+  await loadReports();
+}
+
+async function rejectCase(reportId,caseId) {
+  const confirmed = confirm(
+    "Are you sure you want to reject this case? It will disappear from the public feed."
+  );
+
+  if(!confirmed) return;
+
+  const {error} = await db
+    .from("case_submissions")
+    .update({status:"rejected"})
+    .eq("id",caseId);
+
+  if(error) {
+    console.error(error);
+    alert("The case could not be rejected. Please try again.");
+    return;
+  }
+
+  const {error:reportError} = await db
+    .from("content_reports")
+    .update({status:"reviewed"})
+    .eq("id",reportId);
+
+  if(reportError) {
+    console.error(reportError);
+    alert("The case was rejected, but the report status could not be updated.");
+    await loadReports();
+    return;
+  }
+
+  alert("Case rejected and report marked as reviewed.");
+  await loadReports();
+}
+
+checkAdmin();
+</script>
+</body>
+</html>
