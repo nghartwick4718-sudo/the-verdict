@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE VERDICT</title>
+
 <style>
 :root {
   --green:#b6ff00;
@@ -14,108 +15,175 @@
 }
 * { box-sizing:border-box; }
 body {
-  margin:0;background:var(--black);color:white;
+  margin:0;
+  background:var(--black);
+  color:white;
   font-family:Arial,sans-serif;
 }
 header {
-  padding:22px 6%;border-bottom:1px solid #252925;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:22px 6%;
+  border-bottom:1px solid #252925;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
 }
 .logo {font-size:24px;font-weight:900;letter-spacing:2px;}
 .logo span {color:var(--green);}
 button {
-  cursor:pointer;border:0;border-radius:7px;
-  padding:12px 18px;font-weight:bold;
+  cursor:pointer;
+  border:0;
+  border-radius:7px;
+  padding:12px 18px;
+  font-weight:bold;
 }
 button:disabled {opacity:.5;cursor:not-allowed;}
 .primary {background:var(--green);color:black;}
 .secondary {background:#252a25;color:white;}
 .report-button {
-  background:#252a25;color:#ffb4a8;
-  border:1px solid #57413d;padding:9px 13px;
+  background:#252a25;
+  color:#ffb4a8;
+  border:1px solid #57413d;
+  padding:9px 13px;
 }
 main {max-width:1050px;margin:auto;padding:45px 20px;}
 .hero {text-align:center;padding:35px 10px 50px;}
-.eyebrow {color:var(--green);font-size:12px;letter-spacing:3px;font-weight:bold;}
+.eyebrow {
+  color:var(--green);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
 h1 {font-size:clamp(42px,8vw,76px);margin:15px 0;}
 h1 span {color:var(--green);}
 .hero p {color:var(--muted);font-size:17px;}
 .section-title {
-  display:flex;justify-content:space-between;align-items:center;
-  margin:25px 0 15px;gap:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:25px 0 15px;
+  gap:10px;
 }
 .filters {display:flex;flex-wrap:wrap;gap:8px;}
 .filter {background:#202520;color:white;border:1px solid #303730;}
 .filter.active {border-color:var(--green);color:var(--green);}
 .case {
-  background:var(--panel);border:1px solid #292f29;
-  border-radius:12px;padding:22px;margin:15px 0;
+  background:var(--panel);
+  border:1px solid #292f29;
+  border-radius:12px;
+  padding:22px;
+  margin:15px 0;
 }
 .case.clickable {cursor:pointer;transition:border-color .2s;}
 .case.clickable:hover {border-color:var(--green);}
 .meta {color:var(--muted);font-size:12px;}
 .case h3 {font-size:21px;margin:12px 0;}
 .case p {color:#c4c9c1;line-height:1.6;}
-.verdict {color:var(--green);font-weight:bold;font-size:13px;margin:18px 0 8px;}
-.verdict-reasoning {color:#c4c9c1;line-height:1.6;margin:0 0 18px;font-size:14px;}
+.verdict {
+  color:var(--green);
+  font-weight:bold;
+  font-size:13px;
+  margin:18px 0 8px;
+}
+.verdict-reasoning {
+  color:#c4c9c1;
+  line-height:1.6;
+  margin:0 0 18px;
+  font-size:14px;
+}
 .vote-row {display:flex;gap:10px;flex-wrap:wrap;}
 .vote-row button {flex:1;min-width:100px;}
 .vote-result {color:var(--muted);font-size:13px;margin-top:12px;}
 .form-panel,.detail-panel {
-  background:var(--panel);border:1px solid #303730;
-  border-radius:12px;padding:24px;margin:25px 0;
+  background:var(--panel);
+  border:1px solid #303730;
+  border-radius:12px;
+  padding:24px;
+  margin:25px 0;
 }
 input,textarea,select {
-  width:100%;background:#090c09;border:1px solid #363d36;
-  border-radius:7px;padding:14px;color:white;
-  margin:8px 0 17px;font:inherit;
+  width:100%;
+  background:#090c09;
+  border:1px solid #363d36;
+  border-radius:7px;
+  padding:14px;
+  color:white;
+  margin:8px 0 17px;
+  font:inherit;
 }
 textarea {min-height:120px;resize:vertical;}
 label {font-size:13px;color:#c4c9c1;}
 .hidden {display:none!important;}
 .detail-story {
-  color:#e0e4dc;font-size:17px;line-height:1.8;
-  white-space:pre-wrap;margin:24px 0;
+  color:#e0e4dc;
+  font-size:17px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  margin:24px 0;
 }
 .detail-actions {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
 .detail-actions button {flex:1;}
 .detail-title {font-size:clamp(27px,5vw,42px);line-height:1.2;}
 .detail-divider {border:0;border-top:1px solid #303730;margin:25px 0;}
 .detail-votes {
-  background:#090c09;border:1px solid #303730;
-  border-radius:9px;padding:18px;margin-top:20px;
+  background:#090c09;
+  border:1px solid #303730;
+  border-radius:9px;
+  padding:18px;
+  margin-top:20px;
 }
 .detail-votes h3 {margin-top:0;}
 .comment-section {margin-top:35px;}
 .comment-section h2 {font-size:24px;}
 .comment-form {
-  background:#090c09;border:1px solid #303730;
-  border-radius:10px;padding:18px;margin:15px 0 25px;
+  background:#090c09;
+  border:1px solid #303730;
+  border-radius:10px;
+  padding:18px;
+  margin:15px 0 25px;
 }
 .comment-form textarea {min-height:85px;margin-bottom:10px;}
 .comment {
-  background:#141714;border:1px solid #303730;
-  border-radius:9px;padding:16px;margin:12px 0;
+  background:#141714;
+  border:1px solid #303730;
+  border-radius:9px;
+  padding:16px;
+  margin:12px 0;
 }
 .comment p {line-height:1.6;color:#e0e4dc;white-space:pre-wrap;}
 .comment-meta {color:var(--muted);font-size:12px;}
-.reply-button {background:transparent;color:var(--green);padding:7px 0;font-size:12px;}
-.reply-list {margin-left:20px;padding-left:14px;border-left:2px solid #414a39;}
+.reply-button {
+  background:transparent;
+  color:var(--green);
+  padding:7px 0;
+  font-size:12px;
+}
+.reply-list {
+  margin-left:20px;
+  padding-left:14px;
+  border-left:2px solid #414a39;
+}
 .replying-label {color:var(--green);font-size:12px;margin-bottom:8px;}
 .comment-reactions {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
 .reaction-button {
-  background:#090c09;color:white;border:1px solid #414a39;
-  border-radius:20px;padding:7px 12px;font-size:14px;
+  background:#090c09;
+  color:white;
+  border:1px solid #414a39;
+  border-radius:20px;
+  padding:7px 12px;
+  font-size:14px;
 }
 .reaction-button.selected {
-  border:1px solid var(--green);background:#263000;
+  border:1px solid var(--green);
+  background:#263000;
 }
-.comment-tools {
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-}
+.comment-tools {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 footer {
-  border-top:1px solid #252925;text-align:center;
-  color:var(--muted);padding:30px;font-size:12px;
+  border-top:1px solid #252925;
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
+  font-size:12px;
 }
 @media(max-width:600px) {
   header {padding:18px;}
@@ -125,8 +193,10 @@ footer {
   .reply-list {margin-left:8px;padding-left:10px;}
 }
 </style>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
+
 <body>
 
 <header>
@@ -135,7 +205,9 @@ footer {
 </header>
 
 <main>
+
 <div id="homeView">
+
   <section class="hero">
     <div class="eyebrow">THE INTERNET IS THE JURY</div>
     <h1>SETTLE IT.<br><span>DON'T ARGUE.</span></h1>
@@ -146,9 +218,11 @@ footer {
   <section id="submission" class="form-panel hidden">
     <h2>Submit your case.</h2>
     <p class="meta">Keep it anonymous. Leave out names and identifying details.</p>
+
     <form id="caseForm">
       <label>Case title</label>
       <input id="caseTitle" maxlength="100" required placeholder="What's the disagreement?">
+
       <label>Category</label>
       <select id="caseCategory">
         <option>Relationships</option>
@@ -157,9 +231,12 @@ footer {
         <option>Money</option>
         <option>Everyday Life</option>
       </select>
+
       <label>Tell us what happened</label>
       <textarea id="caseStory" maxlength="2000" required placeholder="Explain both sides as fairly as possible..."></textarea>
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
+
+      <div id="caseTurnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
+
       <button class="primary" type="submit">SUBMIT CASE</button>
       <button class="secondary" type="button" onclick="hideForm()">CANCEL</button>
     </form>
@@ -180,9 +257,11 @@ footer {
   </div>
 
   <div id="feed"></div>
+
 </div>
 
 <div id="detailView" class="hidden">
+
   <div class="detail-actions">
     <button class="secondary" onclick="goHome()">← BACK TO CASES</button>
     <button class="primary" onclick="shareCurrentCase()">SHARE CASE ↗</button>
@@ -190,18 +269,24 @@ footer {
   </div>
 
   <section class="detail-panel">
+
     <div class="meta" id="detailCategory"></div>
     <h1 class="detail-title" id="detailTitle"></h1>
     <hr class="detail-divider">
+
     <h3>THE STORY</h3>
     <div class="detail-story" id="detailStory"></div>
+
     <hr class="detail-divider">
+
     <div class="verdict" id="detailVerdict"></div>
     <p class="verdict-reasoning" id="detailReasoning"></p>
 
     <div class="detail-votes">
       <h3>THE PEOPLE'S VERDICT</h3>
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
+
+      <div id="voteTurnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
+
       <div class="vote-row" id="detailVoteButtons"></div>
       <div class="vote-result" id="detailVoteResult"></div>
     </div>
@@ -212,23 +297,29 @@ footer {
       <p class="meta">Share your opinion. Keep it respectful.</p>
 
       <div class="comment-form">
-  <div id="replyingLabel" class="replying-label hidden"></div>
 
-  <textarea id="commentInput" maxlength="1000" placeholder="What's your take on this case?"></textarea>
+        <div id="replyingLabel" class="replying-label hidden"></div>
 
-  <div id="commentTurnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
+        <textarea id="commentInput" maxlength="1000" placeholder="What's your take on this case?"></textarea>
 
-  <button class="primary" id="postCommentButton" onclick="postComment()">POST COMMENT</button>
-  <button class="secondary hidden" id="cancelReplyButton" onclick="cancelReply()">CANCEL REPLY</button>
-</div>
+        <div id="commentTurnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
 
-      <button type="button" onclick="showBlockedUsers()">MANAGE BLOCKED USERS</button>
+        <button class="primary" id="postCommentButton" onclick="postComment()">POST COMMENT</button>
+        <button class="secondary hidden" id="cancelReplyButton" onclick="cancelReply()">CANCEL REPLY</button>
+
+      </div>
+
+      <button type="button" class="secondary" onclick="showBlockedUsers()">MANAGE BLOCKED USERS</button>
+
       <div id="commentsList">
         <p class="meta">Loading discussion...</p>
       </div>
+
     </section>
+
   </section>
 </div>
+
 </main>
 
 <footer>
@@ -236,6 +327,7 @@ footer {
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL = "https://ypotbvrhvagymmrdsjwo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_hDIpItkdsHmkm3TFfE9WAg_3l14tXEW";
@@ -250,6 +342,7 @@ let activeCategory = "All";
 let cases = [];
 let currentCase = null;
 let replyToId = null;
+let blockedUserIds = [];
 
 const starterCases = [
   {
@@ -274,6 +367,8 @@ const starterCases = [
   }
 ];
 
+/* ACCOUNT */
+
 async function ensureAnonymousUser() {
   const {data:sessionData,error:sessionError} =
     await verdictSupabase.auth.getSession();
@@ -289,9 +384,12 @@ async function ensureAnonymousUser() {
     await verdictSupabase.auth.signInAnonymously();
 
   if(error) throw error;
+
   verdictUserId = data.user.id;
   return verdictUserId;
 }
+
+/* SUBMISSION FORM */
 
 function showForm() {
   document.getElementById("submission").classList.remove("hidden");
@@ -309,8 +407,11 @@ function filterCases(category,button) {
   render();
 }
 
+/* CASE FEED */
+
 function render() {
   const feed = document.getElementById("feed");
+
   const filtered = cases.filter(c =>
     activeCategory === "All" || c.category === activeCategory
   );
@@ -324,6 +425,7 @@ function render() {
 
   filtered.forEach(c => {
     const total = c.votes.nta + c.votes.yta + c.votes.both;
+
     const card = document.createElement("article");
     card.className = "case clickable";
     card.tabIndex = 0;
@@ -352,13 +454,16 @@ function render() {
     result.textContent = total + " community votes · OPEN CASE →";
 
     card.append(meta,title,story,verdict,result);
+
     card.addEventListener("click",() => openCase(c.id));
+
     card.addEventListener("keydown",event => {
       if(event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         openCase(c.id);
       }
     });
+
     feed.appendChild(card);
   });
 }
@@ -411,13 +516,17 @@ async function loadApprovedCases() {
   }));
 
   cases = [...starterCases,...remoteCases];
+
   await loadVotes();
   render();
 
   const caseId = new URLSearchParams(window.location.search).get("case");
+
   if(caseId) openCase(caseId,false);
   else showHome();
 }
+
+/* CASE DETAILS AND SHARING */
 
 function showHome() {
   document.getElementById("homeView").classList.remove("hidden");
@@ -444,8 +553,10 @@ function openCase(caseId,updateUrl=true) {
 
   document.getElementById("homeView").classList.add("hidden");
   document.getElementById("detailView").classList.remove("hidden");
+
   document.getElementById("detailCategory").textContent =
     "ANONYMOUS · " + selected.category;
+
   document.getElementById("detailTitle").textContent = selected.title;
   document.getElementById("detailStory").textContent = selected.story;
 
@@ -460,7 +571,6 @@ function openCase(caseId,updateUrl=true) {
       ? "This is a sample case to demonstrate community voting."
       : "The AI Judge's explanation will appear here once the case has been reviewed.");
 
-  // Show the report button on real community cases only.
   const reportButton = document.getElementById("reportCaseButton");
   reportButton.classList.remove("hidden");
   reportButton.style.display = selected.sample ? "none" : "inline-block";
@@ -468,6 +578,7 @@ function openCase(caseId,updateUrl=true) {
   renderDetailVotes();
   cancelReply();
   loadComments(selected.id);
+
   document.title = selected.title + " | THE VERDICT";
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -484,6 +595,7 @@ function shareCurrentCase() {
   if(!currentCase) return;
 
   const shareUrl = window.location.href;
+
   const shareData = {
     title:currentCase.title + " | THE VERDICT",
     text:"What's your verdict? Read this case on THE VERDICT.",
@@ -508,11 +620,14 @@ async function copyShareLink(url) {
   }
 }
 
+/* COMMUNITY VOTING */
+
 function renderDetailVotes() {
   if(!currentCase) return;
 
   const c = currentCase;
   const total = c.votes.nta + c.votes.yta + c.votes.both;
+
   const buttons = document.getElementById("detailVoteButtons");
   buttons.innerHTML = "";
 
@@ -550,68 +665,73 @@ async function vote(caseId,choice) {
   if(c.sample) {
     c.votes[choice]++;
     render();
-    if(currentCase && currentCase.id === caseId) renderDetailVotes();
+
+    if(currentCase && currentCase.id === caseId) {
+      renderDetailVotes();
+    }
+
     return;
   }
 
   const buttons = document.querySelectorAll("#detailVoteButtons button");
   buttons.forEach(b => b.disabled = true);
 
- const turnstileToken = document.querySelector(
-  '#commentTurnstile [name="cf-turnstile-response"]'
-)?.value;
+  const turnstileToken = document.querySelector(
+    '#voteTurnstile [name="cf-turnstile-response"]'
+  )?.value;
 
-if (!turnstileToken) {
-  alert("Please complete the security check before voting.");
-  return;
-}
-
-const {data,error} = await verdictSupabase.functions.invoke(
-  "cast-vote",
-  {
-    body: {
-      case_id: caseId,
-      vote: choice,
-      turnstileToken: turnstileToken
-    }
-  }
-);
-
-if(error) {
-  let message = "Your vote could not be recorded.";
-
-  if(error.context) {
-    try {
-      const response = await error.context.json();
-      if(response.error) message = response.error;
-    } catch(parseError) {
-      console.error(parseError);
-    }
-  }
-
-  alert(message);
-  return;
-}
-
-if(!data || !data.success) {
-  alert(data?.error || "Your vote could not be recorded.");
-  return;
-}
-
-  if(error) {
-    if(error.code === "23505") alert("You've already voted on this case.");
-    else alert("Your vote could not be saved. Please try again.");
-    renderDetailVotes();
+  if(!turnstileToken) {
+    alert("Please complete the security check before voting.");
+    buttons.forEach(b => b.disabled = false);
     return;
   }
 
-  alert("Your vote has been counted!");
-  await loadApprovedCases();
+  try {
+    const {data,error} = await verdictSupabase.functions.invoke(
+      "cast-vote",
+      {
+        body: {
+          case_id:caseId,
+          vote:choice,
+          turnstileToken:turnstileToken
+        }
+      }
+    );
 
-  const refreshed = cases.find(item => item.id === caseId);
-  if(refreshed) {
-    currentCase = refreshed;
-    openCase(caseId,false);
+    if(error) {
+      let message = "Your vote could not be recorded.";
+
+      if(error.context) {
+        try {
+          const response = await error.context.json();
+          if(response.error) message = response.error;
+        } catch(parseError) {
+          console.error(parseError);
+        }
+      }
+
+      throw new Error(message);
+    }
+
+    if(!data || !data.success) {
+      throw new Error(data?.error || "Your vote could not be recorded.");
+    }
+
+    alert("Your vote has been counted!");
+
+    await loadApprovedCases();
+
+    const refreshed = cases.find(item => item.id === caseId);
+
+    if(refreshed) {
+      currentCase = refreshed;
+      openCase(caseId,false);
+    }
+
+  } catch(error) {
+    console.error("Vote error:",error);
+    alert(error.message || "Your vote could not be saved. Please try again.");
+    buttons.forEach(b => b.disabled = false);
   }
 }
 
@@ -637,7 +757,8 @@ async function submitReport(targetType,targetId) {
     .join("\n");
 
   const answer = prompt(
-    "WHY ARE YOU REPORTING THIS?\n\n" + reasonText +
+    "WHY ARE YOU REPORTING THIS?\n\n" +
+    reasonText +
     "\n\nEnter the number for the reason:"
   );
 
@@ -676,35 +797,21 @@ async function submitReport(targetType,targetId) {
     report.comment_id = targetId;
   }
 
-  const turnstileToken = document.querySelector(
-  '#commentTurnstile [name="cf-turnstile-response"]'
-)?.value;
+  const {error} = await verdictSupabase
+    .from("content_reports")
+    .insert([report]);
 
-if (!turnstileToken) {
-  button.disabled = false;
-  button.textContent = "POST COMMENT";
-  alert("Please complete the security check before commenting.");
-  return;
-}
+  if(error) {
+    console.error("Report error:",error.message);
 
-const {data,error} = await verdictSupabase.functions.invoke(
-  "post-comment",
-  {
-    body: {
-      ...commentData,
-      turnstileToken
+    if(error.code === "23505") {
+      alert("You have already reported this content.");
+    } else {
+      alert("Your report could not be submitted. Please try again.");
     }
+
+    return;
   }
-);
-
-button.disabled = false;
-button.textContent = "POST COMMENT";
-
-if(error || !data?.success) {
-  console.error("Comment error:", error || data?.error);
-  alert(data?.error || "Your comment could not be posted. Please try again.");
-  return;
-}
 
   alert("Thank you. Your report has been submitted for review.");
 }
@@ -719,26 +826,122 @@ function reportComment(commentId) {
   submitReport("comment",commentId);
 }
 
-/* COMMENTS, REPLIES AND REACTIONS */
-
-let blockedUserIds = [];
+/* BLOCKED USERS */
 
 async function loadBlockedUsers() {
-  if (!verdictUserId) return;
+  if(!verdictUserId) return;
 
-  const { data, error } = await verdictSupabase
+  const {data,error} = await verdictSupabase
     .from("blocked_users")
     .select("blocked_user_id")
-    .eq("blocker_id", verdictUserId);
+    .eq("blocker_id",verdictUserId);
 
-  if (error) {
-    console.error("Could not load blocked users:", error.message);
+  if(error) {
+    console.error("Could not load blocked users:",error.message);
     blockedUserIds = [];
     return;
   }
 
   blockedUserIds = (data || []).map(user => user.blocked_user_id);
-}  
+}
+
+async function blockUser(userId) {
+  if(!verdictUserId || !userId) return;
+
+  const confirmed = confirm(
+    "Block this user? Their comments will no longer appear in your discussions."
+  );
+
+  if(!confirmed) return;
+
+  const {error} = await verdictSupabase
+    .from("blocked_users")
+    .insert({
+      blocker_id:verdictUserId,
+      blocked_user_id:userId
+    });
+
+  if(error) {
+    console.error("Block user error:",error.message);
+
+    if(error.code === "23505") {
+      alert("You have already blocked this user.");
+    } else {
+      alert("This user could not be blocked. Please try again.");
+    }
+
+    return;
+  }
+
+  alert("User blocked successfully.");
+
+  if(currentCase) {
+    await loadComments(currentCase.id);
+  }
+}
+
+async function unblockUser(userId) {
+  if(!verdictUserId || !userId) return;
+
+  const confirmed = confirm(
+    "Unblock this user? Their comments will appear again."
+  );
+
+  if(!confirmed) return;
+
+  const {error} = await verdictSupabase
+    .from("blocked_users")
+    .delete()
+    .eq("blocker_id",verdictUserId)
+    .eq("blocked_user_id",userId);
+
+  if(error) {
+    console.error("Unblock user error:",error.message);
+    alert("This user could not be unblocked. Please try again.");
+    return;
+  }
+
+  alert("User unblocked successfully.");
+
+  if(currentCase) {
+    await loadComments(currentCase.id);
+  }
+}
+
+async function showBlockedUsers() {
+  if(!verdictUserId) return;
+
+  await loadBlockedUsers();
+
+  if(blockedUserIds.length === 0) {
+    alert("You haven't blocked anyone.");
+    return;
+  }
+
+  const names = blockedUserIds.map((id,index) =>
+    `${index + 1}. Blocked user: ${id}`
+  ).join("\n");
+
+  const choice = prompt(
+    "YOUR BLOCKED USERS\n\n" +
+    names +
+    "\n\nCopy the user ID of the person you want to unblock:"
+  );
+
+  if(!choice) return;
+
+  const userId = choice.trim();
+
+  if(!blockedUserIds.includes(userId)) {
+    alert("That user ID isn't in your blocked list.");
+    return;
+  }
+
+  await unblockUser(userId);
+}
+
+/* COMMENTS, REPLIES AND REACTIONS */
+
 async function loadComments(caseId) {
   const container = document.getElementById("commentsList");
   container.textContent = "Loading discussion...";
@@ -761,17 +964,19 @@ async function loadComments(caseId) {
   }
 
   await loadBlockedUsers();
+
   const comments = data || [];
+
   const visibleComments = comments.filter(
-  comment => !blockedUserIds.includes(comment.user_id)
-);
+    comment => !blockedUserIds.includes(comment.user_id)
+  );
 
   if(visibleComments.length === 0) {
     renderComments([],[]);
     return;
   }
 
-  const commentIds = comments.map(c => c.id);
+  const commentIds = visibleComments.map(c => c.id);
 
   const {data:reactions,error:reactionError} = await verdictSupabase
     .from("comment_reactions")
@@ -803,7 +1008,12 @@ function renderComments(allComments,allReactions=[]) {
 
   topLevel.forEach(comment => {
     const commentReactions = allReactions.filter(r => r.comment_id === comment.id);
-    const commentBox = makeCommentElement(comment,true,commentReactions);
+
+    const commentBox = makeCommentElement(
+      comment,
+      true,
+      commentReactions
+    );
 
     const replies = allComments.filter(c => c.parent_id === comment.id);
 
@@ -813,7 +1023,10 @@ function renderComments(allComments,allReactions=[]) {
 
       replies.forEach(reply => {
         const replyReactions = allReactions.filter(r => r.comment_id === reply.id);
-        replyList.appendChild(makeCommentElement(reply,false,replyReactions));
+
+        replyList.appendChild(
+          makeCommentElement(reply,false,replyReactions)
+        );
       });
 
       commentBox.appendChild(replyList);
@@ -854,7 +1067,10 @@ function makeCommentElement(comment,allowReply=true,reactions=[]) {
     button.type = "button";
     button.className = "reaction-button" + (mine ? " selected" : "");
     button.textContent = option.emoji + " " + matching.length;
-    button.setAttribute("aria-label",option.type + " reaction, " + matching.length + " reactions");
+    button.setAttribute(
+      "aria-label",
+      option.type + " reaction, " + matching.length + " reactions"
+    );
 
     button.addEventListener("click",() => {
       toggleCommentReaction(comment.id,option.type);
@@ -872,111 +1088,40 @@ function makeCommentElement(comment,allowReply=true,reactions=[]) {
     const replyButton = document.createElement("button");
     replyButton.className = "reply-button";
     replyButton.textContent = "↳ REPLY";
-    replyButton.addEventListener("click",() => startReply(comment.id));
+
+    replyButton.addEventListener("click",() => {
+      startReply(comment.id);
+    });
+
     tools.appendChild(replyButton);
   }
 
   if(comment.user_id !== verdictUserId) {
-  const blockButton = document.createElement("button");
-  blockButton.className = "report-button";
-  blockButton.type = "button";
-  blockButton.textContent = "BLOCK USER";
+    const blockButton = document.createElement("button");
+    blockButton.className = "report-button";
+    blockButton.type = "button";
+    blockButton.textContent = "BLOCK USER";
 
-  blockButton.addEventListener("click", () => {
-    blockUser(comment.user_id);
-  });
+    blockButton.addEventListener("click",() => {
+      blockUser(comment.user_id);
+    });
 
-  tools.appendChild(blockButton);
-}
+    tools.appendChild(blockButton);
+  }
+
   const reportButton = document.createElement("button");
   reportButton.className = "report-button";
   reportButton.type = "button";
   reportButton.textContent = "⚑ REPORT";
-  reportButton.addEventListener("click",() => reportComment(comment.id));
-  tools.appendChild(reportButton);
 
+  reportButton.addEventListener("click",() => {
+    reportComment(comment.id);
+  });
+
+  tools.appendChild(reportButton);
   box.appendChild(tools);
 
   return box;
-}
-
-  async function blockUser(userId) {
-  if (!verdictUserId || !userId) return;
-
-  const confirmed = confirm(
-    "Block this user? Their comments will no longer appear in your discussions."
-  );
-
-  if (!confirmed) return;
-
-  const { error } = await verdictSupabase
-    .from("blocked_users")
-    .insert({
-      blocker_id: verdictUserId,
-      blocked_user_id: userId
-    });
-
-  if (error) {
-    console.error("Block user error:", error.message);
-    alert("This user could not be blocked. Please try again.");
-    return;
-  }
-async function unblockUser(userId) {
-  if (!verdictUserId || !userId) return;
-
-  const confirmed = confirm(
-    "Unblock this user? Their comments will appear again."
-  );
-
-  if (!confirmed) return;
-
-  const { error } = await verdictSupabase
-    .from("blocked_users")
-    .delete()
-    .eq("blocker_id", verdictUserId)
-    .eq("blocked_user_id", userId);
-
-  if (error) {
-    console.error("Unblock user error:", error.message);
-    alert("This user could not be unblocked. Please try again.");
-    return;
-  }
-
-  alert("User unblocked successfully.");
-
-  if (currentCase) {
-    await loadComments(currentCase.id);
-  }
-  async function showBlockedUsers() {
-  if (!verdictUserId) return;
-
-  await loadBlockedUsers();
-
-  if (blockedUserIds.length === 0) {
-    alert("You haven't blocked anyone.");
-    return;
-  }
-
-  const names = blockedUserIds.map((id, index) =>
-    `${index + 1}. Blocked user: ${id}`
-  ).join("\n");
-
-  const choice = prompt(
-    "YOUR BLOCKED USERS\n\n" +
-    names +
-    "\n\nCopy the user ID of the person you want to unblock:"
-  );
-
-  if (!choice) return;
-
-  const userId = choice.trim();
-
-  if (!blockedUserIds.includes(userId)) {
-    alert("That user ID isn't in your blocked list.");
-    return;
-  }
-
-  await unblockUser(userId);
 }
 
 async function toggleCommentReaction(commentId,reactionType) {
@@ -1031,23 +1176,35 @@ async function toggleCommentReaction(commentId,reactionType) {
   }
 }
 
+/* REPLIES */
+
 function startReply(commentId) {
   replyToId = commentId;
+
   document.getElementById("replyingLabel").textContent =
     "YOU ARE REPLYING TO A COMMENT";
+
   document.getElementById("replyingLabel").classList.remove("hidden");
   document.getElementById("cancelReplyButton").classList.remove("hidden");
   document.getElementById("commentInput").placeholder = "Write your reply...";
   document.getElementById("commentInput").focus();
-  document.getElementById("commentInput").scrollIntoView({behavior:"smooth",block:"center"});
+
+  document.getElementById("commentInput").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 }
 
 function cancelReply() {
   replyToId = null;
+
   document.getElementById("replyingLabel").classList.add("hidden");
   document.getElementById("cancelReplyButton").classList.add("hidden");
-  document.getElementById("commentInput").placeholder = "What's your take on this case?";
+  document.getElementById("commentInput").placeholder =
+    "What's your take on this case?";
 }
+
+/* POST COMMENTS */
 
 async function postComment() {
   if(!currentCase) return;
@@ -1079,30 +1236,67 @@ async function postComment() {
   button.disabled = true;
   button.textContent = "POSTING...";
 
+  const turnstileToken = document.querySelector(
+    '#commentTurnstile [name="cf-turnstile-response"]'
+  )?.value;
+
+  if(!turnstileToken) {
+    button.disabled = false;
+    button.textContent = "POST COMMENT";
+    alert("Please complete the security check before commenting.");
+    return;
+  }
+
   const commentData = {
     case_id:currentCase.id,
     user_id:verdictUserId,
     comment:commentText,
-    parent_id:replyToId
+    parent_id:replyToId,
+    turnstileToken:turnstileToken
   };
 
-  const {error} = await verdictSupabase
-    .from("case_comments")
-    .insert([commentData]);
+  try {
+    const {data,error} = await verdictSupabase.functions.invoke(
+      "post-comment",
+      {
+        body:commentData
+      }
+    );
 
-  button.disabled = false;
-  button.textContent = "POST COMMENT";
+    if(error) {
+      let message = "Your comment could not be posted. Please try again.";
 
-  if(error) {
-    console.error("Comment error:",error.message);
-    alert("Your comment could not be posted. Please try again.");
-    return;
+      if(error.context) {
+        try {
+          const response = await error.context.json();
+          if(response.error) message = response.error;
+        } catch(parseError) {
+          console.error(parseError);
+        }
+      }
+
+      throw new Error(message);
+    }
+
+    if(!data || !data.success) {
+      throw new Error(data?.error || "Your comment could not be posted.");
+    }
+
+    input.value = "";
+    cancelReply();
+
+    await loadComments(currentCase.id);
+
+  } catch(error) {
+    console.error("Comment error:",error);
+    alert(error.message || "Your comment could not be posted. Please try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "POST COMMENT";
   }
-
-  input.value = "";
-  cancelReply();
-  await loadComments(currentCase.id);
 }
+
+/* SUBMIT A CASE */
 
 document.getElementById("caseForm").addEventListener("submit",async e => {
   e.preventDefault();
@@ -1126,6 +1320,15 @@ document.getElementById("caseForm").addEventListener("submit",async e => {
     return;
   }
 
+  const turnstileToken = document.querySelector(
+    '#caseTurnstile [name="cf-turnstile-response"]'
+  )?.value;
+
+  if(!turnstileToken) {
+    alert("Please complete the security check before submitting.");
+    return;
+  }
+
   const submitButton = e.target.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   submitButton.textContent = "SUBMITTING...";
@@ -1134,14 +1337,12 @@ document.getElementById("caseForm").addEventListener("submit",async e => {
     const {data,error} = await verdictSupabase.functions.invoke(
       "submit-case",
       {
-     body: {
-  title,
-  category,
-  story,
-  turnstileToken: document.querySelector(
-    '[name="cf-turnstile-response"]'
-  )?.value
-}
+        body: {
+          title,
+          category,
+          story,
+          turnstileToken
+        }
       }
     );
 
@@ -1161,9 +1362,7 @@ document.getElementById("caseForm").addEventListener("submit",async e => {
     }
 
     if(!data || !data.success) {
-      throw new Error(
-        data?.error || "Your case could not be submitted."
-      );
+      throw new Error(data?.error || "Your case could not be submitted.");
     }
 
     alert("Your case was submitted for review!");
@@ -1179,11 +1378,17 @@ document.getElementById("caseForm").addEventListener("submit",async e => {
     submitButton.textContent = "SUBMIT CASE";
   }
 });
+
+/* BROWSER BACK AND FORWARD */
+
 window.addEventListener("popstate",() => {
   const caseId = new URLSearchParams(window.location.search).get("case");
+
   if(caseId) openCase(caseId,false);
   else showHome();
 });
+
+/* START THE APP */
 
 async function startApp() {
   render();
@@ -1198,6 +1403,7 @@ async function startApp() {
 }
 
 startApp();
+
 </script>
 </body>
 </html>
