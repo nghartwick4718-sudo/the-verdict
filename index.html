@@ -212,11 +212,15 @@ footer {
       <p class="meta">Share your opinion. Keep it respectful.</p>
 
       <div class="comment-form">
-        <div id="replyingLabel" class="replying-label hidden"></div>
-        <textarea id="commentInput" maxlength="1000" placeholder="What's your take on this case?"></textarea>
-        <button class="primary" id="postCommentButton" onclick="postComment()">POST COMMENT</button>
-        <button class="secondary hidden" id="cancelReplyButton" onclick="cancelReply()">CANCEL REPLY</button>
-      </div>
+  <div id="replyingLabel" class="replying-label hidden"></div>
+
+  <textarea id="commentInput" maxlength="1000" placeholder="What's your take on this case?"></textarea>
+
+  <div id="commentTurnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAG-kSYzPwTJ7pRzm"></div>
+
+  <button class="primary" id="postCommentButton" onclick="postComment()">POST COMMENT</button>
+  <button class="secondary hidden" id="cancelReplyButton" onclick="cancelReply()">CANCEL REPLY</button>
+</div>
 
       <div id="commentsList">
         <p class="meta">Loading discussion...</p>
