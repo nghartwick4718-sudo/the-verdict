@@ -222,6 +222,7 @@ footer {
   <button class="secondary hidden" id="cancelReplyButton" onclick="cancelReply()">CANCEL REPLY</button>
 </div>
 
+      <button type="button" onclick="showBlockedUsers()">MANAGE BLOCKED USERS</button>
       <div id="commentsList">
         <p class="meta">Loading discussion...</p>
       </div>
@@ -920,7 +921,64 @@ function makeCommentElement(comment,allowReply=true,reactions=[]) {
     alert("This user could not be blocked. Please try again.");
     return;
   }
+async function unblockUser(userId) {
+  if (!verdictUserId || !userId) return;
 
+  const confirmed = confirm(
+    "Unblock this user? Their comments will appear again."
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await verdictSupabase
+    .from("blocked_users")
+    .delete()
+    .eq("blocker_id", verdictUserId)
+    .eq("blocked_user_id", userId);
+
+  if (error) {
+    console.error("Unblock user error:", error.message);
+    alert("This user could not be unblocked. Please try again.");
+    return;
+  }
+
+  alert("User unblocked successfully.");
+
+  if (currentCase) {
+    await loadComments(currentCase.id);
+  }
+  async function showBlockedUsers() {
+  if (!verdictUserId) return;
+
+  await loadBlockedUsers();
+
+  if (blockedUserIds.length === 0) {
+    alert("You haven't blocked anyone.");
+    return;
+  }
+
+  const names = blockedUserIds.map((id, index) =>
+    `${index + 1}. Blocked user: ${id}`
+  ).join("\n");
+
+  const choice = prompt(
+    "YOUR BLOCKED USERS\n\n" +
+    names +
+    "\n\nCopy the user ID of the person you want to unblock:"
+  );
+
+  if (!choice) return;
+
+  const userId = choice.trim();
+
+  if (!blockedUserIds.includes(userId)) {
+    alert("That user ID isn't in your blocked list.");
+    return;
+  }
+
+  await unblockUser(userId);
+}
+}
   alert("User blocked successfully.");
 
   if (currentCase) {
