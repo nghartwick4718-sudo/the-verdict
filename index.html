@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE VERDICT</title>
+<style>
+:root {
+  --green: #b6ff00;
+  --black: #080a08;
+  --panel: #141714;
+  --muted: #92998f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px 6%;
+  border-bottom: 1px solid #252925;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 24px; font-weight: 900; letter-spacing: 2px; }
+.logo span { color: var(--green); }
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+.primary { background: var(--green); color: black; }
+.secondary { background: #252a25; color: white; }
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 45px 20px;
+}
+.hero { text-align: center; padding: 35px 10px 50px; }
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+h1 { font-size: clamp(42px, 8vw, 76px); margin: 15px 0; }
+h1 span { color: var(--green); }
+.hero p { color: var(--muted); font-size: 17px; }
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 15px;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter {
+  background: #202520;
+  color: white;
+  border: 1px solid #303730;
+}
+.filter.active { border-color: var(--green); color: var(--green); }
+.case {
+  background: var(--panel);
+  border: 1px solid #292f29;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 15px 0;
+}
+.meta { color: var(--muted); font-size: 12px; }
+.case h3 { font-size: 21px; margin: 12px 0; }
+.case p { color: #c4c9c1; line-height: 1.6; }
+.verdict {
+  color: var(--green);
+  font-weight: bold;
+  font-size: 13px;
+  margin: 18px 0;
+}
+.vote-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.vote-row button { flex: 1; min-width: 100px; }
+.vote-result { color: var(--muted); font-size: 13px; margin-top: 12px; }
+.form-panel {
+  background: var(--panel);
+  border: 1px solid #303730;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 25px 0;
+}
+input, textarea, select {
+  width: 100%;
+  background: #090c09;
+  border: 1px solid #363d36;
+  border-radius: 7px;
+  padding: 14px;
+  color: white;
+  margin: 8px 0 17px;
+  font: inherit;
+}
+textarea { min-height: 120px; resize: vertical; }
+label { font-size: 13px; color: #c4c9c1; }
+.hidden { display: none; }
+footer {
+  border-top: 1px solid #252925;
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+  font-size: 12px;
+}
+@media(max-width:600px) {
+  header { padding: 18px; }
+  main { padding: 25px 15px; }
+  .hero { padding: 25px 5px 35px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">THE <span>VERDICT.</span></div>
+  <button class="primary" onclick="showForm()">Submit a case +</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">THE INTERNET IS THE JURY</div>
+    <h1>SETTLE IT.<br><span>DON'T ARGUE.</span></h1>
+    <p>Real situations. Honest opinions. One final verdict.</p>
+    <button class="primary" onclick="showForm()">LET THE PEOPLE DECIDE</button>
+  </section>
+
+  <section id="submission" class="form-panel hidden">
+    <h2>Submit your case.</h2>
+    <p class="meta">Keep it anonymous. Leave out names and identifying details.</p>
+    <form id="caseForm">
+      <label>Case title</label>
+      <input id="caseTitle" maxlength="100" required placeholder="What's the disagreement?">
+      <label>Category</label>
+      <select id="caseCategory">
+        <option>Relationships</option>
+        <option>Friends & Family</option>
+        <option>Workplace</option>
+        <option>Money</option>
+        <option>Everyday Life</option>
+      </select>
+      <label>Tell us what happened</label>
+      <textarea id="caseStory" maxlength="2000" required placeholder="Explain both sides as fairly as possible..."></textarea>
+      <button class="primary" type="submit">SUBMIT CASE</button>
+      <button class="secondary" type="button" onclick="hideForm()">CANCEL</button>
+    </form>
+  </section>
+
+  <div class="section-title">
+    <h2>THE PEOPLE'S COURT</h2>
+    <span class="meta">COMMUNITY CASES</span>
+  </div>
+  <div class="filters">
+    <button class="filter active" onclick="filterCases('All',this)">All</button>
+    <button class="filter" onclick="filterCases('Relationships',this)">Relationships</button>
+    <button class="filter" onclick="filterCases('Friends & Family',this)">Friends & Family</button>
+    <button class="filter" onclick="filterCases('Workplace',this)">Workplace</button>
+    <button class="filter" onclick="filterCases('Money',this)">Money</button>
+    <button class="filter" onclick="filterCases('Everyday Life',this)">Everyday Life</button>
+  </div>
+
+  <div id="feed"></div>
+</main>
+
+<footer>THE VERDICT © 2026 · SETTLE IT. DON'T ARGUE ABOUT IT.</footer>
+
+<script>
+const starterCases = [
+  {
+    id: 1,
+    title: "Should I have to pay for a friend's cancellation?",
+    category: "Friends & Family",
+    story: "A friend booked a group activity and paid upfront. I had to cancel at the last minute because something came up. Now they want me to pay my full share. Am I wrong for refusing?",
+    votes: { nta: 12, yta: 8, both: 5 }
+  },
+  {
+    id: 2,
+    title: "Is checking your partner's phone ever acceptable?",
+    category: "Relationships",
+    story: "My partner left their phone unlocked. I saw a message that made me uncomfortable. I read the conversation. Now they're upset that I invaded their privacy.",
+    votes: { nta: 9, yta: 14, both: 7 }
+  }
+];
+
+let cases = JSON.parse(localStorage.getItem("verdictCases") || "null") || starterCases;
+
+function save() {
+  localStorage.setItem("verdictCases", JSON.stringify(cases));
+}
+
+function showForm() {
+  document.getElementById("submission").classList.remove("hidden");
+  document.getElementById("submission").scrollIntoView({behavior:"smooth"});
+}
+function hideForm() {
+  document.getElementById("submission").classList.add("hidden");
+}
+function filterCases(category, button) {
+  document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  render(category);
+}
+function render(category = "All") {
+  const feed = document.getElementById("feed");
+  const filtered = cases.filter(c => category === "All" || c.category === category);
+  feed.innerHTML = "";
+  filtered.forEach(c => {
+    const total = c.votes.nta + c.votes.yta + c.votes.both;
+    const card = document.createElement("article");
+    card.className = "case";
+    const title = document.createElement("h3");
+    title.textContent = c.title;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = "ANONYMOUS · " + c.category;
+    const story = document.createElement("p");
+    story.textContent = c.story;
+    const verdict = document.createElement("div");
+    verdict.className = "verdict";
+    verdict.textContent = "AI JUDGE: NOT YET REVIEWED";
+    const buttons = document.createElement("div");
+    buttons.className = "vote-row";
+    [["nta","NOT THE A-HOLE"],["yta","YOU'RE THE A-HOLE"],["both","BOTH SIDES"]].forEach(([key,label]) => {
+      const b = document.createElement("button");
+      b.className = "secondary";
+      b.textContent = label;
+      b.onclick = () => vote(c.id,key);
+      buttons.appendChild(b);
+    });
+    const result = document.createElement("div");
+    result.className = "vote-result";
+    result.textContent = total + " community votes · NTA " + Math.round(c.votes.nta/total*100) + "% · YTA " + Math.round(c.votes.yta/total*100) + "% · BOTH " + Math.round(c.votes.both/total*100) + "%";
+    card.append(meta,title,story,verdict,buttons,result);
+    feed.appendChild(card);
+  });
+}
+function vote(id, choice) {
+  const c = cases.find(item => item.id === id);
+  if (!c) return;
+  c.votes[choice]++;
+  save();
+  render();
+}
+document.getElementById("caseForm").addEventListener("submit", e => {
+  e.preventDefault();
+  cases.unshift({
+    id: Date.now(),
+    title: document.getElementById("caseTitle").value.trim(),
+    category: document.getElementById("caseCategory").value,
+    story: document.getElementById("caseStory").value.trim(),
+    votes: {nta:0,yta:0,both:0}
+  });
+  save();
+  e.target.reset();
+  hideForm();
+  render();
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+});
+render();
+</script>
+</body>
+</html>
