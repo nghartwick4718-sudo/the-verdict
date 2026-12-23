@@ -1283,9 +1283,13 @@ async function postComment() {
     }
 
     input.value = "";
-    cancelReply();
+cancelReply();
 
-    await loadComments(currentCase.id);
+if (window.turnstile) {
+  window.turnstile.reset();
+}
+
+await loadComments(currentCase.id);
 
   } catch(error) {
     console.error("Comment error:",error);
