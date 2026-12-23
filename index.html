@@ -352,7 +352,7 @@ const starterCases = [
     story:"A friend booked a group activity and paid upfront. I had to cancel at the last minute because something came up. Now they want me to pay my full share. Am I wrong for refusing?",
     ai_verdict:null,
     ai_reasoning:null,
-    votes:{nta:12,yta:8,both:5},
+   votes:{yes:20,no:5},
     sample:true
   },
   {
@@ -362,7 +362,7 @@ const starterCases = [
     story:"My partner left their phone unlocked. I saw a message that made me uncomfortable. I read the conversation. Now they're upset that I invaded their privacy.",
     ai_verdict:null,
     ai_reasoning:null,
-    votes:{nta:9,yta:14,both:7},
+    votes:{yes:23,no:7},
     sample:true
   }
 ];
@@ -424,8 +424,7 @@ function render() {
   }
 
   filtered.forEach(c => {
-    const total = c.votes.nta + c.votes.yta + c.votes.both;
-
+    const total = c.votes.yes + c.votes.no;
     const card = document.createElement("article");
     card.className = "case clickable";
     card.tabIndex = 0;
@@ -484,7 +483,7 @@ async function loadVotes() {
     return;
   }
 
-  remoteCases.forEach(c => c.votes = {nta:0,yta:0,both:0});
+  remoteCases.forEach(c => c.votes = {yes:0,no:0});
 
   (data || []).forEach(v => {
     const c = remoteCases.find(item => item.id === v.case_id);
@@ -511,7 +510,7 @@ async function loadApprovedCases() {
     story:c.story,
     ai_verdict:c.ai_verdict,
     ai_reasoning:c.ai_reasoning,
-    votes:{nta:0,yta:0,both:0},
+   votes:{yes:0,no:0},
     sample:false
   }));
 
