@@ -990,11 +990,14 @@ document.getElementById("caseForm").addEventListener("submit",async e => {
     const {data,error} = await verdictSupabase.functions.invoke(
       "submit-case",
       {
-        body: {
-          title,
-          category,
-          story
-        }
+     body: {
+  title,
+  category,
+  story,
+  turnstileToken: document.querySelector(
+    '[name="cf-turnstile-response"]'
+  )?.value
+}
       }
     );
 
