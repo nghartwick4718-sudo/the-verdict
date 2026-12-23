@@ -720,6 +720,24 @@ function reportComment(commentId) {
 
 /* COMMENTS, REPLIES AND REACTIONS */
 
+let blockedUserIds = [];
+
+async function loadBlockedUsers() {
+  if (!verdictUserId) return;
+
+  const { data, error } = await verdictSupabase
+    .from("blocked_users")
+    .select("blocked_user_id")
+    .eq("blocker_id", verdictUserId);
+
+  if (error) {
+    console.error("Could not load blocked users:", error.message);
+    blockedUserIds = [];
+    return;
+  }
+
+  blockedUserIds = (data || []).map(user => user.blocked_user_id);
+}  
 async function loadComments(caseId) {
   const container = document.getElementById("commentsList");
   container.textContent = "Loading discussion...";
@@ -741,6 +759,7 @@ async function loadComments(caseId) {
     return;
   }
 
+  await loadBlockedUsers();
   const comments = data || [];
 
   if(comments.length === 0) {
