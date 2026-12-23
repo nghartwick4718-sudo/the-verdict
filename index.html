@@ -675,20 +675,35 @@ async function submitReport(targetType,targetId) {
     report.comment_id = targetId;
   }
 
-  const {error} = await verdictSupabase
-    .from("content_reports")
-    .insert([report]);
+  const turnstileToken = document.querySelector(
+  '#commentTurnstile [name="cf-turnstile-response"]'
+)?.value;
 
-  if(error) {
-    console.error("Report submission error:",error.message);
+if (!turnstileToken) {
+  button.disabled = false;
+  button.textContent = "POST COMMENT";
+  alert("Please complete the security check before commenting.");
+  return;
+}
 
-    if(error.code === "23505") {
-      alert("You've already reported this content. Thank you for helping keep THE VERDICT safe.");
-    } else {
-      alert("Your report could not be submitted. Please try again.");
+const {data,error} = await verdictSupabase.functions.invoke(
+  "post-comment",
+  {
+    body: {
+      ...commentData,
+      turnstileToken
     }
-    return;
   }
+);
+
+button.disabled = false;
+button.textContent = "POST COMMENT";
+
+if(error || !data?.success) {
+  console.error("Comment error:", error || data?.error);
+  alert(data?.error || "Your comment could not be posted. Please try again.");
+  return;
+}
 
   alert("Thank you. Your report has been submitted for review.");
 }
