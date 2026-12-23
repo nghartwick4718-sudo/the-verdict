@@ -281,7 +281,39 @@ async function loadReports() {
     list.appendChild(card);
   }
 }
+async function removeComment(reportId,commentId) {
+  const confirmed = confirm(
+    "Remove this comment from public view? It will be replaced with a moderator-removal notice."
+  );
 
+  if(!confirmed) return;
+
+  const {error} = await db
+    .from("case_comments")
+    .update({comment:"[Comment removed by moderators]"})
+    .eq("id",commentId);
+
+  if(error) {
+    console.error(error);
+    alert("The comment could not be removed. Please try again.");
+    return;
+  }
+
+  const {error:reportError} = await db
+    .from("content_reports")
+    .update({status:"reviewed"})
+    .eq("id",reportId);
+
+  if(reportError) {
+    console.error(reportError);
+    alert("The comment was removed, but the report status could not be updated.");
+    await loadReports();
+    return;
+  }
+
+  alert("Comment removed successfully.");
+  await loadReports();
+}
 async function updateReport(reportId,newStatus) {
   const {error} = await db
     .from("content_reports")
