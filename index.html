@@ -452,8 +452,10 @@ function openCase(caseId,updateUrl=true) {
       ? "This is a sample case to demonstrate community voting."
       : "The AI Judge's explanation will appear here once the case has been reviewed.");
 
+  // Show the report button on real community cases only.
   const reportButton = document.getElementById("reportCaseButton");
-  reportButton.classList.toggle("hidden",!!selected.sample);
+  reportButton.classList.remove("hidden");
+  reportButton.style.display = selected.sample ? "none" : "inline-block";
 
   renderDetailVotes();
   cancelReply();
