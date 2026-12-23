@@ -135,12 +135,12 @@ async function checkAdmin() {
     return;
   }
 
-  if(!admin) {
-    showMessage(
-      "ACCESS DENIED. This visitor account is not on the administrator list. Make sure you are using the same browser account that was added as an admin."
-    );
-    return;
-  }
+ if(!admin) {
+  showMessage(
+    "ACCESS DENIED. Your current user ID is: " + adminUserId
+  );
+  return;
+}
 
   showMessage("Administrator access verified.");
   document.getElementById("refreshButton").classList.remove("hidden");
