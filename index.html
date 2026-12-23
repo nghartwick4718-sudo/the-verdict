@@ -552,8 +552,8 @@ async function vote(caseId,choice) {
   const buttons = document.querySelectorAll("#detailVoteButtons button");
   buttons.forEach(b => b.disabled = true);
 
-  const turnstileToken = document.querySelector(
-  '[name="cf-turnstile-response"]'
+ const turnstileToken = document.querySelector(
+  '#detailView [name="cf-turnstile-response"]'
 )?.value;
 
 if (!turnstileToken) {
