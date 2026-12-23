@@ -119,6 +119,7 @@ footer {
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">THE <span>VERDICT.</span></div>
   <button class="primary" onclick="showForm()">Submit a case +</button>
@@ -138,6 +139,7 @@ footer {
     <form id="caseForm">
       <label>Case title</label>
       <input id="caseTitle" maxlength="100" required placeholder="What's the disagreement?">
+
       <label>Category</label>
       <select id="caseCategory">
         <option>Relationships</option>
@@ -146,8 +148,10 @@ footer {
         <option>Money</option>
         <option>Everyday Life</option>
       </select>
+
       <label>Tell us what happened</label>
       <textarea id="caseStory" maxlength="2000" required placeholder="Explain both sides as fairly as possible..."></textarea>
+
       <button class="primary" type="submit">SUBMIT CASE</button>
       <button class="secondary" type="button" onclick="hideForm()">CANCEL</button>
     </form>
@@ -157,6 +161,7 @@ footer {
     <h2>THE PEOPLE'S COURT</h2>
     <span class="meta">COMMUNITY CASES</span>
   </div>
+
   <div class="filters">
     <button class="filter active" onclick="filterCases('All',this)">All</button>
     <button class="filter" onclick="filterCases('Relationships',this)">Relationships</button>
@@ -171,7 +176,27 @@ footer {
 
 <footer>THE VERDICT © 2026 · SETTLE IT. DON'T ARGUE ABOUT IT.</footer>
 
+<!-- Supabase browser library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://ypotbvrhvagymmrdsjwo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hDIpItkdsHmkm3TFfE9WAg_3l14tXEW";
+
+let verdictSupabase = null;
+
+if (window.supabase) {
+  verdictSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+  console.log("THE VERDICT connected to Supabase");
+} else {
+  console.error("Supabase library did not load.");
+}
+
+// SAMPLE CASES
 const starterCases = [
   {
     id: 1,
@@ -190,6 +215,7 @@ const starterCases = [
 ];
 
 let cases = JSON.parse(localStorage.getItem("verdictCases") || "null") || starterCases;
+let activeCategory = "All";
 
 function save() {
   localStorage.setItem("verdictCases", JSON.stringify(cases));
@@ -199,34 +225,49 @@ function showForm() {
   document.getElementById("submission").classList.remove("hidden");
   document.getElementById("submission").scrollIntoView({behavior:"smooth"});
 }
+
 function hideForm() {
   document.getElementById("submission").classList.add("hidden");
 }
+
 function filterCases(category, button) {
+  activeCategory = category;
   document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
   button.classList.add("active");
-  render(category);
+  render();
 }
-function render(category = "All") {
+
+function render() {
   const feed = document.getElementById("feed");
-  const filtered = cases.filter(c => category === "All" || c.category === category);
+  const filtered = cases.filter(c =>
+    activeCategory === "All" || c.category === activeCategory
+  );
+
   feed.innerHTML = "";
+
   filtered.forEach(c => {
     const total = c.votes.nta + c.votes.yta + c.votes.both;
+
     const card = document.createElement("article");
     card.className = "case";
+
     const title = document.createElement("h3");
     title.textContent = c.title;
+
     const meta = document.createElement("div");
     meta.className = "meta";
     meta.textContent = "ANONYMOUS · " + c.category;
+
     const story = document.createElement("p");
     story.textContent = c.story;
+
     const verdict = document.createElement("div");
     verdict.className = "verdict";
     verdict.textContent = "AI JUDGE: NOT YET REVIEWED";
+
     const buttons = document.createElement("div");
     buttons.className = "vote-row";
+
     [["nta","NOT THE A-HOLE"],["yta","YOU'RE THE A-HOLE"],["both","BOTH SIDES"]].forEach(([key,label]) => {
       const b = document.createElement("button");
       b.className = "secondary";
@@ -234,22 +275,70 @@ function render(category = "All") {
       b.onclick = () => vote(c.id,key);
       buttons.appendChild(b);
     });
+
     const result = document.createElement("div");
     result.className = "vote-result";
-    result.textContent = total + " community votes · NTA " + Math.round(c.votes.nta/total*100) + "% · YTA " + Math.round(c.votes.yta/total*100) + "% · BOTH " + Math.round(c.votes.both/total*100) + "%";
+
+    const ntaPercent = total ? Math.round(c.votes.nta / total * 100) : 0;
+    const ytaPercent = total ? Math.round(c.votes.yta / total * 100) : 0;
+    const bothPercent = total ? Math.round(c.votes.both / total * 100) : 0;
+
+    result.textContent =
+      total + " votes · NTA " + ntaPercent +
+      "% · YTA " + ytaPercent + "% · BOTH " + bothPercent + "%";
+
     card.append(meta,title,story,verdict,buttons,result);
     feed.appendChild(card);
   });
 }
+
+// LOCAL PROTOTYPE VOTING
 function vote(id, choice) {
   const c = cases.find(item => item.id === id);
   if (!c) return;
+
   c.votes[choice]++;
   save();
   render();
 }
+
+// LOAD APPROVED CASES FROM SUPABASE
+async function loadApprovedCases() {
+  if (!verdictSupabase) return;
+
+  const { data, error } = await verdictSupabase
+    .from("case_submissions")
+    .select("id,title,category,story,created_at")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Could not load approved cases:", error.message);
+    return;
+  }
+
+  const remoteCases = (data || []).map(c => ({
+    id: c.id,
+    title: c.title,
+    category: c.category,
+    story: c.story,
+    votes: { nta: 0, yta: 0, both: 0 }
+  }));
+
+  const localCases = cases.filter(c => !c.remote);
+  cases = [...localCases, ...remoteCases.map(c => ({...c, remote:true}))];
+
+  render();
+}
+
+// SUBMIT CASE TO SUPABASE
 document.getElementById("caseForm").addEventListener("submit", async e => {
   e.preventDefault();
+
+  if (!verdictSupabase) {
+    alert("The database connection is unavailable. Please try again later.");
+    return;
+  }
 
   const title = document.getElementById("caseTitle").value.trim();
   const category = document.getElementById("caseCategory").value;
@@ -260,18 +349,25 @@ document.getElementById("caseForm").addEventListener("submit", async e => {
     return;
   }
 
-  const { data, error } = await window.verdictSupabase
+  const submitButton = e.target.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "SUBMITTING...";
+
+  const { error } = await verdictSupabase
     .from("case_submissions")
     .insert([{
-      title,
-      category,
-      story,
+      title: title,
+      category: category,
+      story: story,
       status: "pending"
     }]);
 
+  submitButton.disabled = false;
+  submitButton.textContent = "SUBMIT CASE";
+
   if (error) {
-    console.error(error);
-    alert("Something went wrong. Please try again.");
+    console.error("Submission error:", error.message);
+    alert("Your case could not be submitted. Please try again.");
     return;
   }
 
@@ -279,26 +375,11 @@ document.getElementById("caseForm").addEventListener("submit", async e => {
   e.target.reset();
   hideForm();
 });
-  save();
-  e.target.reset();
-  hideForm();
-  render();
-  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
-});
-  const SUPABASE_URL = "https://ypotbvrhvagymmrdsjwo.supabase.co";
-const SUPABASE_KEY = "sb_publishable_hDIpItkdsHmkm3TFfE9WAg_3l14tXEW";
 
-const supabaseScript = document.createElement("script");
-supabaseScript.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-supabaseScript.onload = () => {
-  window.verdictSupabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-  console.log("THE VERDICT connected to Supabase");
-};
-document.head.appendChild(supabaseScript);
+// START APP
 render();
+loadApprovedCases();
 </script>
+
 </body>
 </html>
