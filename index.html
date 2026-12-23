@@ -779,11 +779,11 @@ async function loadComments(caseId) {
 
   if(reactionError) {
     console.error("Could not load reactions:",reactionError.message);
-    renderComments(comments,[]);
+    renderComments(visibleComments,[]);
     return;
   }
 
-  renderComments(comments,reactions || []);
+  renderComments(visibleComments,reactions || []);
 }
 
 function renderComments(allComments,allReactions=[]) {
@@ -875,6 +875,18 @@ function makeCommentElement(comment,allowReply=true,reactions=[]) {
     tools.appendChild(replyButton);
   }
 
+  if(comment.user_id !== verdictUserId) {
+  const blockButton = document.createElement("button");
+  blockButton.className = "report-button";
+  blockButton.type = "button";
+  blockButton.textContent = "BLOCK USER";
+
+  blockButton.addEventListener("click", () => {
+    blockUser(comment.user_id);
+  });
+
+  tools.appendChild(blockButton);
+}
   const reportButton = document.createElement("button");
   reportButton.className = "report-button";
   reportButton.type = "button";
@@ -887,6 +899,34 @@ function makeCommentElement(comment,allowReply=true,reactions=[]) {
   return box;
 }
 
+  async function blockUser(userId) {
+  if (!verdictUserId || !userId) return;
+
+  const confirmed = confirm(
+    "Block this user? Their comments will no longer appear in your discussions."
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await verdictSupabase
+    .from("blocked_users")
+    .insert({
+      blocker_id: verdictUserId,
+      blocked_user_id: userId
+    });
+
+  if (error) {
+    console.error("Block user error:", error.message);
+    alert("This user could not be blocked. Please try again.");
+    return;
+  }
+
+  alert("User blocked successfully.");
+
+  if (currentCase) {
+    await loadComments(currentCase.id);
+  }
+}
 async function toggleCommentReaction(commentId,reactionType) {
   if(!verdictUserId) {
     alert("Please wait while your anonymous account connects.");
