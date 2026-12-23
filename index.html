@@ -263,6 +263,19 @@ document.getElementById("caseForm").addEventListener("submit", e => {
   render();
   window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 });
+  const SUPABASE_URL = "https://ypotbvrhvagymmrdsjwo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hDIpItkdsHmkm3TFfE9WAg_3l14tXEW";
+
+const supabaseScript = document.createElement("script");
+supabaseScript.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+supabaseScript.onload = () => {
+  window.verdictSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+  console.log("THE VERDICT connected to Supabase");
+};
+document.head.appendChild(supabaseScript);
 render();
 </script>
 </body>
