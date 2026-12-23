@@ -761,8 +761,11 @@ async function loadComments(caseId) {
 
   await loadBlockedUsers();
   const comments = data || [];
+  const visibleComments = comments.filter(
+  comment => !blockedUserIds.includes(comment.user_id)
+);
 
-  if(comments.length === 0) {
+  if(visibleComments.length === 0) {
     renderComments([],[]);
     return;
   }
