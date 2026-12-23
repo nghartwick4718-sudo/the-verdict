@@ -549,13 +549,36 @@ async function vote(caseId,choice) {
   const buttons = document.querySelectorAll("#detailVoteButtons button");
   buttons.forEach(b => b.disabled = true);
 
-  const {error} = await verdictSupabase
-    .from("community_votes")
-    .insert([{
-      case_id:caseId,
-      voter_id:verdictUserId,
-      vote:choice
-    }]);
+  const {data,error} = await verdictSupabase.functions.invoke(
+  "cast-vote",
+  {
+    body: {
+      case_id: caseId,
+      vote: choice
+    }
+  }
+);
+
+if(error) {
+  let message = "Your vote could not be recorded.";
+
+  if(error.context) {
+    try {
+      const response = await error.context.json();
+      if(response.error) message = response.error;
+    } catch(parseError) {
+      console.error(parseError);
+    }
+  }
+
+  alert(message);
+  return;
+}
+
+if(!data || !data.success) {
+  alert(data?.error || "Your vote could not be recorded.");
+  return;
+}
 
   if(error) {
     if(error.code === "23505") alert("You've already voted on this case.");
