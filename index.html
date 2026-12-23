@@ -622,19 +622,20 @@ async function copyShareLink(url) {
 
 /* COMMUNITY VOTING */
 
+/* COMMUNITY VOTING */
+
 function renderDetailVotes() {
   if(!currentCase) return;
 
   const c = currentCase;
-  const total = c.votes.nta + c.votes.yta + c.votes.both;
+  const total = c.votes.yes + c.votes.no;
 
   const buttons = document.getElementById("detailVoteButtons");
   buttons.innerHTML = "";
 
   [
-    ["nta","NOT THE A-HOLE"],
-    ["yta","YOU'RE THE A-HOLE"],
-    ["both","BOTH SIDES"]
+    ["yes","YES"],
+    ["no","NO"]
   ].forEach(([key,label]) => {
     const button = document.createElement("button");
     button.className = "secondary";
@@ -644,15 +645,13 @@ function renderDetailVotes() {
     buttons.appendChild(button);
   });
 
-  const ntaPercent = total ? Math.round(c.votes.nta/total*100) : 0;
-  const ytaPercent = total ? Math.round(c.votes.yta/total*100) : 0;
-  const bothPercent = total ? Math.round(c.votes.both/total*100) : 0;
+  const yesPercent = total ? Math.round(c.votes.yes/total*100) : 0;
+  const noPercent = total ? Math.round(c.votes.no/total*100) : 0;
 
   document.getElementById("detailVoteResult").textContent =
-    total + " votes · NTA " + ntaPercent +
-    "% · YTA " + ytaPercent + "% · BOTH " + bothPercent + "%";
+    total + " votes · YES " + yesPercent +
+    "% · NO " + noPercent + "%";
 }
-
 async function vote(caseId,choice) {
   if(!verdictUserId) {
     alert("Your anonymous visitor account is not ready. Please refresh.");
