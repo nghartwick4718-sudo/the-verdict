@@ -952,28 +952,61 @@ document.getElementById("caseForm").addEventListener("submit",async e => {
     return;
   }
 
+  if(title.length < 5 || story.length < 20) {
+    alert("Your title must be at least 5 characters and your story at least 20 characters.");
+    return;
+  }
+
   const submitButton = e.target.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   submitButton.textContent = "SUBMITTING...";
 
-  const {error} = await verdictSupabase
-    .from("case_submissions")
-    .insert([{title,category,story,status:"pending"}]);
+  try {
+    const {data,error} = await verdictSupabase.functions.invoke(
+      "submit-case",
+      {
+        body: {
+          title,
+          category,
+          story
+        }
+      }
+    );
 
-  submitButton.disabled = false;
-  submitButton.textContent = "SUBMIT CASE";
+    if(error) {
+      let message = "Your case could not be submitted. Please try again.";
 
-  if(error) {
-    console.error("Submission error:",error.message);
-    alert("Your case could not be submitted. Please try again.");
-    return;
+      if(error.context) {
+        try {
+          const response = await error.context.json();
+          if(response.error) message = response.error;
+        } catch(parseError) {
+          console.error("Could not read submission error:",parseError);
+        }
+      }
+
+      throw new Error(message);
+    }
+
+    if(!data || !data.success) {
+      throw new Error(
+        data?.error || "Your case could not be submitted."
+      );
+    }
+
+    alert("Your case was submitted for review!");
+
+    e.target.reset();
+    hideForm();
+
+  } catch(error) {
+    console.error("Submission error:",error);
+    alert(error.message || "Your case could not be submitted. Please try again.");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "SUBMIT CASE";
   }
-
-  alert("Your case was submitted for review!");
-  e.target.reset();
-  hideForm();
 });
-
 window.addEventListener("popstate",() => {
   const caseId = new URLSearchParams(window.location.search).get("case");
   if(caseId) openCase(caseId,false);
