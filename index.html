@@ -557,7 +557,7 @@ async function vote(caseId,choice) {
   buttons.forEach(b => b.disabled = true);
 
  const turnstileToken = document.querySelector(
-  '#detailView [name="cf-turnstile-response"]'
+  '#commentTurnstile [name="cf-turnstile-response"]'
 )?.value;
 
 if (!turnstileToken) {
