@@ -7,163 +7,165 @@
 <title>THE VERDICT</title>
 <style>
 :root {
-  --green: #b6ff00;
-  --black: #080a08;
-  --panel: #141714;
-  --muted: #92998f;
+  --green:#b6ff00;
+  --black:#080a08;
+  --panel:#141714;
+  --muted:#92998f;
 }
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  background: var(--black);
-  color: white;
-  font-family: Arial, sans-serif;
+  margin:0;
+  background:var(--black);
+  color:white;
+  font-family:Arial,sans-serif;
 }
 header {
-  padding: 22px 6%;
-  border-bottom: 1px solid #252925;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  padding:22px 6%;
+  border-bottom:1px solid #252925;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
 }
-.logo {
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-.logo span { color: var(--green); }
+.logo { font-size:24px;font-weight:900;letter-spacing:2px; }
+.logo span { color:var(--green); }
 button {
-  cursor: pointer;
-  border: 0;
-  border-radius: 7px;
-  padding: 12px 18px;
-  font-weight: bold;
+  cursor:pointer;
+  border:0;
+  border-radius:7px;
+  padding:12px 18px;
+  font-weight:bold;
 }
-button:disabled { opacity: .5; cursor: not-allowed; }
-.primary { background: var(--green); color: black; }
-.secondary { background: #252a25; color: white; }
-main {
-  max-width: 1050px;
-  margin: auto;
-  padding: 45px 20px;
-}
-.hero {
-  text-align: center;
-  padding: 35px 10px 50px;
-}
+button:disabled { opacity:.5;cursor:not-allowed; }
+.primary { background:var(--green);color:black; }
+.secondary { background:#252a25;color:white; }
+main { max-width:1050px;margin:auto;padding:45px 20px; }
+.hero { text-align:center;padding:35px 10px 50px; }
 .eyebrow {
-  color: var(--green);
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: bold;
+  color:var(--green);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
 }
-h1 {
-  font-size: clamp(42px, 8vw, 76px);
-  margin: 15px 0;
-}
-h1 span { color: var(--green); }
-.hero p { color: var(--muted); font-size: 17px; }
+h1 { font-size:clamp(42px,8vw,76px);margin:15px 0; }
+h1 span { color:var(--green); }
+.hero p { color:var(--muted);font-size:17px; }
 .section-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 25px 0 15px;
-  gap: 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:25px 0 15px;
+  gap:10px;
 }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter { background: #202520; color: white; border: 1px solid #303730; }
-.filter.active { border-color: var(--green); color: var(--green); }
+.filters { display:flex;flex-wrap:wrap;gap:8px; }
+.filter { background:#202520;color:white;border:1px solid #303730; }
+.filter.active { border-color:var(--green);color:var(--green); }
 .case {
-  background: var(--panel);
-  border: 1px solid #292f29;
-  border-radius: 12px;
-  padding: 22px;
-  margin: 15px 0;
+  background:var(--panel);
+  border:1px solid #292f29;
+  border-radius:12px;
+  padding:22px;
+  margin:15px 0;
 }
-.case.clickable { cursor: pointer; transition: border-color .2s; }
-.case.clickable:hover { border-color: var(--green); }
-.meta { color: var(--muted); font-size: 12px; }
-.case h3 { font-size: 21px; margin: 12px 0; }
-.case p { color: #c4c9c1; line-height: 1.6; }
+.case.clickable { cursor:pointer;transition:border-color .2s; }
+.case.clickable:hover { border-color:var(--green); }
+.meta { color:var(--muted);font-size:12px; }
+.case h3 { font-size:21px;margin:12px 0; }
+.case p { color:#c4c9c1;line-height:1.6; }
 .verdict {
-  color: var(--green);
-  font-weight: bold;
-  font-size: 13px;
-  margin: 18px 0 8px;
+  color:var(--green);
+  font-weight:bold;
+  font-size:13px;
+  margin:18px 0 8px;
 }
 .verdict-reasoning {
-  color: #c4c9c1;
-  line-height: 1.6;
-  margin: 0 0 18px;
-  font-size: 14px;
+  color:#c4c9c1;
+  line-height:1.6;
+  margin:0 0 18px;
+  font-size:14px;
 }
-.vote-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.vote-row button { flex: 1; min-width: 100px; }
-.vote-result { color: var(--muted); font-size: 13px; margin-top: 12px; }
-.form-panel, .detail-panel {
-  background: var(--panel);
-  border: 1px solid #303730;
-  border-radius: 12px;
-  padding: 24px;
-  margin: 25px 0;
+.vote-row { display:flex;gap:10px;flex-wrap:wrap; }
+.vote-row button { flex:1;min-width:100px; }
+.vote-result { color:var(--muted);font-size:13px;margin-top:12px; }
+.form-panel,.detail-panel {
+  background:var(--panel);
+  border:1px solid #303730;
+  border-radius:12px;
+  padding:24px;
+  margin:25px 0;
 }
-input, textarea, select {
-  width: 100%;
-  background: #090c09;
-  border: 1px solid #363d36;
-  border-radius: 7px;
-  padding: 14px;
-  color: white;
-  margin: 8px 0 17px;
-  font: inherit;
+input,textarea,select {
+  width:100%;
+  background:#090c09;
+  border:1px solid #363d36;
+  border-radius:7px;
+  padding:14px;
+  color:white;
+  margin:8px 0 17px;
+  font:inherit;
 }
-textarea { min-height: 120px; resize: vertical; }
-label { font-size: 13px; color: #c4c9c1; }
-.hidden { display: none !important; }
+textarea { min-height:120px;resize:vertical; }
+label { font-size:13px;color:#c4c9c1; }
+.hidden { display:none!important; }
 .detail-story {
-  color: #e0e4dc;
-  font-size: 17px;
-  line-height: 1.8;
-  white-space: pre-wrap;
-  margin: 24px 0;
+  color:#e0e4dc;
+  font-size:17px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  margin:24px 0;
 }
-.detail-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.detail-actions button { flex: 1; }
-.detail-title {
-  font-size: clamp(27px, 5vw, 42px);
-  line-height: 1.2;
-}
-.detail-divider {
-  border: 0;
-  border-top: 1px solid #303730;
-  margin: 25px 0;
-}
+.detail-actions { display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px; }
+.detail-actions button { flex:1; }
+.detail-title { font-size:clamp(27px,5vw,42px);line-height:1.2; }
+.detail-divider { border:0;border-top:1px solid #303730;margin:25px 0; }
 .detail-votes {
-  background: #090c09;
-  border: 1px solid #303730;
-  border-radius: 9px;
-  padding: 18px;
-  margin-top: 20px;
+  background:#090c09;
+  border:1px solid #303730;
+  border-radius:9px;
+  padding:18px;
+  margin-top:20px;
 }
-.detail-votes h3 { margin-top: 0; }
+.detail-votes h3 { margin-top:0; }
+.comment-section { margin-top:35px; }
+.comment-section h2 { font-size:24px; }
+.comment-form {
+  background:#090c09;
+  border:1px solid #303730;
+  border-radius:10px;
+  padding:18px;
+  margin:15px 0 25px;
+}
+.comment-form textarea { min-height:85px;margin-bottom:10px; }
+.comment {
+  background:#141714;
+  border:1px solid #303730;
+  border-radius:9px;
+  padding:16px;
+  margin:12px 0;
+}
+.comment p { line-height:1.6;color:#e0e4dc;white-space:pre-wrap; }
+.comment-meta { color:var(--muted);font-size:12px; }
+.reply-button {
+  background:transparent;
+  color:var(--green);
+  padding:7px 0;
+  font-size:12px;
+}
+.reply-list { margin-left:20px;padding-left:14px;border-left:2px solid #414a39; }
+.replying-label { color:var(--green);font-size:12px;margin-bottom:8px; }
 footer {
-  border-top: 1px solid #252925;
-  text-align: center;
-  color: var(--muted);
-  padding: 30px;
-  font-size: 12px;
+  border-top:1px solid #252925;
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
+  font-size:12px;
 }
 @media(max-width:600px) {
-  header { padding: 18px; }
-  main { padding: 25px 15px; }
-  .hero { padding: 25px 5px 35px; }
-  .detail-panel { padding: 17px; }
+  header { padding:18px; }
+  main { padding:25px 15px; }
+  .hero { padding:25px 5px 35px; }
+  .detail-panel { padding:17px; }
+  .reply-list { margin-left:8px;padding-left:10px; }
 }
 </style>
 </head>
@@ -175,7 +177,6 @@ footer {
 </header>
 
 <main>
-
 <div id="homeView">
   <section class="hero">
     <div class="eyebrow">THE INTERNET IS THE JURY</div>
@@ -227,6 +228,7 @@ footer {
     <button class="secondary" onclick="goHome()">← BACK TO CASES</button>
     <button class="primary" onclick="shareCurrentCase()">SHARE CASE ↗</button>
   </div>
+
   <section class="detail-panel">
     <div class="meta" id="detailCategory"></div>
     <h1 class="detail-title" id="detailTitle"></h1>
@@ -236,14 +238,31 @@ footer {
     <hr class="detail-divider">
     <div class="verdict" id="detailVerdict"></div>
     <p class="verdict-reasoning" id="detailReasoning"></p>
+
     <div class="detail-votes">
       <h3>THE PEOPLE'S VERDICT</h3>
       <div class="vote-row" id="detailVoteButtons"></div>
       <div class="vote-result" id="detailVoteResult"></div>
     </div>
+
+    <section class="comment-section">
+      <hr class="detail-divider">
+      <h2>THE DISCUSSION</h2>
+      <p class="meta">Share your opinion. Keep it respectful.</p>
+
+      <div class="comment-form">
+        <div id="replyingLabel" class="replying-label hidden"></div>
+        <textarea id="commentInput" maxlength="1000" placeholder="What's your take on this case?"></textarea>
+        <button class="primary" id="postCommentButton" onclick="postComment()">POST COMMENT</button>
+        <button class="secondary hidden" id="cancelReplyButton" onclick="cancelReply()">CANCEL REPLY</button>
+      </div>
+
+      <div id="commentsList">
+        <p class="meta">Loading discussion...</p>
+      </div>
+    </section>
   </section>
 </div>
-
 </main>
 
 <footer>
@@ -264,63 +283,62 @@ let verdictUserId = null;
 let activeCategory = "All";
 let cases = [];
 let currentCase = null;
+let replyToId = null;
 
 const starterCases = [
   {
-    id: "sample-1",
-    title: "Should I have to pay for a friend's cancellation?",
-    category: "Friends & Family",
-    story: "A friend booked a group activity and paid upfront. I had to cancel at the last minute because something came up. Now they want me to pay my full share. Am I wrong for refusing?",
-    ai_verdict: null,
-    ai_reasoning: null,
-    votes: { nta: 12, yta: 8, both: 5 },
-    sample: true
+    id:"sample-1",
+    title:"Should I have to pay for a friend's cancellation?",
+    category:"Friends & Family",
+    story:"A friend booked a group activity and paid upfront. I had to cancel at the last minute because something came up. Now they want me to pay my full share. Am I wrong for refusing?",
+    ai_verdict:null,
+    ai_reasoning:null,
+    votes:{nta:12,yta:8,both:5},
+    sample:true
   },
   {
-    id: "sample-2",
-    title: "Is checking your partner's phone ever acceptable?",
-    category: "Relationships",
-    story: "My partner left their phone unlocked. I saw a message that made me uncomfortable. I read the conversation. Now they're upset that I invaded their privacy.",
-    ai_verdict: null,
-    ai_reasoning: null,
-    votes: { nta: 9, yta: 14, both: 7 },
-    sample: true
+    id:"sample-2",
+    title:"Is checking your partner's phone ever acceptable?",
+    category:"Relationships",
+    story:"My partner left their phone unlocked. I saw a message that made me uncomfortable. I read the conversation. Now they're upset that I invaded their privacy.",
+    ai_verdict:null,
+    ai_reasoning:null,
+    votes:{nta:9,yta:14,both:7},
+    sample:true
   }
 ];
 
 async function ensureAnonymousUser() {
-  const { data: sessionData, error: sessionError } =
+  const {data:sessionData,error:sessionError} =
     await verdictSupabase.auth.getSession();
 
-  if (sessionError) throw sessionError;
+  if(sessionError) throw sessionError;
 
-  if (sessionData.session) {
+  if(sessionData.session) {
     verdictUserId = sessionData.session.user.id;
     return verdictUserId;
   }
 
-  const { data, error } =
+  const {data,error} =
     await verdictSupabase.auth.signInAnonymously();
 
-  if (error) throw error;
+  if(error) throw error;
   verdictUserId = data.user.id;
   return verdictUserId;
 }
 
 function showForm() {
   document.getElementById("submission").classList.remove("hidden");
-  document.getElementById("submission").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("submission").scrollIntoView({behavior:"smooth"});
 }
 
 function hideForm() {
   document.getElementById("submission").classList.add("hidden");
 }
 
-function filterCases(category, button) {
+function filterCases(category,button) {
   activeCategory = category;
-  document.querySelectorAll(".filter").forEach(b =>
-    b.classList.remove("active")
-  );
+  document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
   button.classList.add("active");
   render();
 }
@@ -333,7 +351,7 @@ function render() {
 
   feed.innerHTML = "";
 
-  if (filtered.length === 0) {
+  if(filtered.length === 0) {
     feed.textContent = "No approved cases in this category yet.";
     return;
   }
@@ -343,8 +361,7 @@ function render() {
     const card = document.createElement("article");
     card.className = "case clickable";
     card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", "Open case: " + c.title);
+    card.setAttribute("role","button");
 
     const meta = document.createElement("div");
     meta.className = "meta";
@@ -355,95 +372,85 @@ function render() {
 
     const story = document.createElement("p");
     story.textContent = c.story.length > 180
-      ? c.story.slice(0, 180) + "…"
+      ? c.story.slice(0,180) + "…"
       : c.story;
 
     const verdict = document.createElement("div");
     verdict.className = "verdict";
     verdict.textContent = c.ai_verdict
       ? "AI JUDGE: " + c.ai_verdict
-      : c.sample
-        ? "AI JUDGE: DEMO CASE"
-        : "AI JUDGE: NOT YET REVIEWED";
+      : c.sample ? "AI JUDGE: DEMO CASE" : "AI JUDGE: NOT YET REVIEWED";
 
     const result = document.createElement("div");
     result.className = "vote-result";
     result.textContent = total + " community votes · OPEN CASE →";
 
-    card.append(meta, title, story, verdict, result);
-
-    card.addEventListener("click", () => openCase(c.id));
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
+    card.append(meta,title,story,verdict,result);
+    card.addEventListener("click",() => openCase(c.id));
+    card.addEventListener("keydown",event => {
+      if(event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         openCase(c.id);
       }
     });
-
     feed.appendChild(card);
   });
 }
 
 async function loadVotes() {
   const remoteCases = cases.filter(c => !c.sample);
-  if (!remoteCases.length) return;
+  if(!remoteCases.length) return;
 
   const caseIds = remoteCases.map(c => c.id);
 
-  const { data, error } = await verdictSupabase
+  const {data,error} = await verdictSupabase
     .from("community_votes")
     .select("case_id,vote")
-    .in("case_id", caseIds);
+    .in("case_id",caseIds);
 
-  if (error) {
-    console.error("Could not load votes:", error.message);
+  if(error) {
+    console.error("Could not load votes:",error.message);
     return;
   }
 
-  remoteCases.forEach(c => {
-    c.votes = { nta: 0, yta: 0, both: 0 };
-  });
+  remoteCases.forEach(c => c.votes = {nta:0,yta:0,both:0});
 
   (data || []).forEach(v => {
     const c = remoteCases.find(item => item.id === v.case_id);
-    if (c && c.votes[v.vote] !== undefined) c.votes[v.vote]++;
+    if(c && c.votes[v.vote] !== undefined) c.votes[v.vote]++;
   });
 }
 
 async function loadApprovedCases() {
-  const { data, error } = await verdictSupabase
+  const {data,error} = await verdictSupabase
     .from("case_submissions")
     .select("id,title,category,story,ai_verdict,ai_reasoning,created_at")
-    .eq("status", "approved")
-    .order("created_at", { ascending: false });
+    .eq("status","approved")
+    .order("created_at",{ascending:false});
 
-  if (error) {
-    console.error("Could not load approved cases:", error.message);
+  if(error) {
+    console.error("Could not load cases:",error.message);
     return;
   }
 
   const remoteCases = (data || []).map(c => ({
-    id: c.id,
-    title: c.title,
-    category: c.category,
-    story: c.story,
-    ai_verdict: c.ai_verdict,
-    ai_reasoning: c.ai_reasoning,
-    votes: { nta: 0, yta: 0, both: 0 },
-    sample: false
+    id:c.id,
+    title:c.title,
+    category:c.category,
+    story:c.story,
+    ai_verdict:c.ai_verdict,
+    ai_reasoning:c.ai_reasoning,
+    votes:{nta:0,yta:0,both:0},
+    sample:false
   }));
 
-  cases = [...starterCases, ...remoteCases];
-
+  cases = [...starterCases,...remoteCases];
   await loadVotes();
   render();
 
   const caseId = new URLSearchParams(window.location.search).get("case");
-  if (caseId) {
-    openCase(caseId, false);
-  } else {
-    showHome();
-  }
+  if(caseId) openCase(caseId,false);
+  else showHome();
 }
 
 function showHome() {
@@ -453,37 +460,33 @@ function showHome() {
   document.title = "THE VERDICT";
 }
 
-function openCase(caseId, updateUrl = true) {
+function openCase(caseId,updateUrl=true) {
   const selected = cases.find(c => String(c.id) === String(caseId));
 
-  if (!selected) {
+  if(!selected) {
     alert("This case could not be found. It may have been removed or is not approved.");
     return;
   }
 
   currentCase = selected;
 
-  if (updateUrl) {
+  if(updateUrl) {
     const url = new URL(window.location.href);
-    url.searchParams.set("case", selected.id);
-    window.history.pushState({}, "", url);
+    url.searchParams.set("case",selected.id);
+    window.history.pushState({},"",url);
   }
 
   document.getElementById("homeView").classList.add("hidden");
   document.getElementById("detailView").classList.remove("hidden");
-
   document.getElementById("detailCategory").textContent =
     "ANONYMOUS · " + selected.category;
-
   document.getElementById("detailTitle").textContent = selected.title;
   document.getElementById("detailStory").textContent = selected.story;
 
   document.getElementById("detailVerdict").textContent =
     selected.ai_verdict
       ? "AI JUDGE: " + selected.ai_verdict
-      : selected.sample
-        ? "AI JUDGE: DEMO CASE"
-        : "AI JUDGE: NOT YET REVIEWED";
+      : selected.sample ? "AI JUDGE: DEMO CASE" : "AI JUDGE: NOT YET REVIEWED";
 
   document.getElementById("detailReasoning").textContent =
     selected.ai_reasoning ||
@@ -492,31 +495,33 @@ function openCase(caseId, updateUrl = true) {
       : "The AI Judge's explanation will appear here once the case has been reviewed.");
 
   renderDetailVotes();
+  cancelReply();
+  loadComments(selected.id);
   document.title = selected.title + " | THE VERDICT";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function goHome() {
   const url = new URL(window.location.href);
   url.searchParams.delete("case");
-  window.history.pushState({}, "", url);
+  window.history.pushState({},"",url);
   showHome();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function shareCurrentCase() {
-  if (!currentCase) return;
+  if(!currentCase) return;
 
   const shareUrl = window.location.href;
   const shareData = {
-    title: currentCase.title + " | THE VERDICT",
-    text: "What's your verdict? Read this case on THE VERDICT.",
-    url: shareUrl
+    title:currentCase.title + " | THE VERDICT",
+    text:"What's your verdict? Read this case on THE VERDICT.",
+    url:shareUrl
   };
 
-  if (navigator.share) {
+  if(navigator.share) {
     navigator.share(shareData).catch(error => {
-      if (error.name !== "AbortError") copyShareLink(shareUrl);
+      if(error.name !== "AbortError") copyShareLink(shareUrl);
     });
   } else {
     copyShareLink(shareUrl);
@@ -527,79 +532,71 @@ async function copyShareLink(url) {
   try {
     await navigator.clipboard.writeText(url);
     alert("Case link copied! You can now share it.");
-  } catch (error) {
-    window.prompt("Copy this case link:", url);
+  } catch(error) {
+    window.prompt("Copy this case link:",url);
   }
 }
 
 function renderDetailVotes() {
-  if (!currentCase) return;
+  if(!currentCase) return;
 
   const c = currentCase;
   const total = c.votes.nta + c.votes.yta + c.votes.both;
-
   const buttons = document.getElementById("detailVoteButtons");
   buttons.innerHTML = "";
 
   [
-    ["nta", "NOT THE A-HOLE"],
-    ["yta", "YOU'RE THE A-HOLE"],
-    ["both", "BOTH SIDES"]
-  ].forEach(([key, label]) => {
+    ["nta","NOT THE A-HOLE"],
+    ["yta","YOU'RE THE A-HOLE"],
+    ["both","BOTH SIDES"]
+  ].forEach(([key,label]) => {
     const button = document.createElement("button");
     button.className = "secondary";
     button.textContent = label;
     button.disabled = !c.sample && !verdictUserId;
-    button.addEventListener("click", () => vote(c.id, key));
+    button.addEventListener("click",() => vote(c.id,key));
     buttons.appendChild(button);
   });
 
-  const ntaPercent = total ? Math.round(c.votes.nta / total * 100) : 0;
-  const ytaPercent = total ? Math.round(c.votes.yta / total * 100) : 0;
-  const bothPercent = total ? Math.round(c.votes.both / total * 100) : 0;
+  const ntaPercent = total ? Math.round(c.votes.nta/total*100) : 0;
+  const ytaPercent = total ? Math.round(c.votes.yta/total*100) : 0;
+  const bothPercent = total ? Math.round(c.votes.both/total*100) : 0;
 
   document.getElementById("detailVoteResult").textContent =
     total + " votes · NTA " + ntaPercent +
-    "% · YTA " + ytaPercent +
-    "% · BOTH " + bothPercent + "%";
+    "% · YTA " + ytaPercent + "% · BOTH " + bothPercent + "%";
 }
 
-async function vote(caseId, choice) {
-  if (!verdictUserId) {
+async function vote(caseId,choice) {
+  if(!verdictUserId) {
     alert("Your anonymous visitor account is not ready. Please refresh.");
     return;
   }
 
   const c = cases.find(item => item.id === caseId);
-  if (!c) return;
+  if(!c) return;
 
-  if (c.sample) {
+  if(c.sample) {
     c.votes[choice]++;
     render();
-    if (currentCase && currentCase.id === caseId) renderDetailVotes();
+    if(currentCase && currentCase.id === caseId) renderDetailVotes();
     return;
   }
 
   const buttons = document.querySelectorAll("#detailVoteButtons button");
   buttons.forEach(b => b.disabled = true);
 
-  const { error } = await verdictSupabase
+  const {error} = await verdictSupabase
     .from("community_votes")
     .insert([{
-      case_id: caseId,
-      voter_id: verdictUserId,
-      vote: choice
+      case_id:caseId,
+      voter_id:verdictUserId,
+      vote:choice
     }]);
 
-  if (error) {
-    console.error("Voting error:", error.message);
-
-    if (error.code === "23505") {
-      alert("You've already voted on this case.");
-    } else {
-      alert("Your vote could not be saved. Please try again.");
-    }
-
+  if(error) {
+    if(error.code === "23505") alert("You've already voted on this case.");
+    else alert("Your vote could not be saved. Please try again.");
     renderDetailVotes();
     return;
   }
@@ -608,16 +605,168 @@ async function vote(caseId, choice) {
   await loadApprovedCases();
 
   const refreshed = cases.find(item => item.id === caseId);
-  if (refreshed) {
+  if(refreshed) {
     currentCase = refreshed;
-    openCase(caseId, false);
+    openCase(caseId,false);
   }
 }
 
-document.getElementById("caseForm").addEventListener("submit", async e => {
+/* COMMENTS AND REPLIES */
+
+async function loadComments(caseId) {
+  const container = document.getElementById("commentsList");
+  container.textContent = "Loading discussion...";
+
+  if(String(caseId).startsWith("sample-")) {
+    container.textContent = "Comments are available on published community cases.";
+    return;
+  }
+
+  const {data,error} = await verdictSupabase
+    .from("case_comments")
+    .select("id,case_id,user_id,comment,parent_id,created_at")
+    .eq("case_id",caseId)
+    .order("created_at",{ascending:true});
+
+  if(error) {
+    console.error("Could not load comments:",error.message);
+    container.textContent = "We couldn't load the discussion. Please refresh.";
+    return;
+  }
+
+  renderComments(data || []);
+}
+
+function renderComments(allComments) {
+  const container = document.getElementById("commentsList");
+  container.innerHTML = "";
+
+  const topLevel = allComments.filter(c => !c.parent_id);
+
+  if(topLevel.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "meta";
+    empty.textContent = "No comments yet. Be the first to share your opinion.";
+    container.appendChild(empty);
+    return;
+  }
+
+  topLevel.forEach(comment => {
+    const commentBox = makeCommentElement(comment);
+    const replies = allComments.filter(c => c.parent_id === comment.id);
+
+    if(replies.length) {
+      const replyList = document.createElement("div");
+      replyList.className = "reply-list";
+      replies.forEach(reply => replyList.appendChild(makeCommentElement(reply,false)));
+      commentBox.appendChild(replyList);
+    }
+
+    container.appendChild(commentBox);
+  });
+}
+
+function makeCommentElement(comment,allowReply=true) {
+  const box = document.createElement("div");
+  box.className = "comment";
+
+  const meta = document.createElement("div");
+  meta.className = "comment-meta";
+  meta.textContent = "ANONYMOUS · " + new Date(comment.created_at).toLocaleString();
+
+  const body = document.createElement("p");
+  body.textContent = comment.comment;
+
+  box.append(meta,body);
+
+  if(allowReply) {
+    const replyButton = document.createElement("button");
+    replyButton.className = "reply-button";
+    replyButton.textContent = "↳ REPLY";
+    replyButton.addEventListener("click",() => startReply(comment.id));
+    box.appendChild(replyButton);
+  }
+
+  return box;
+}
+
+function startReply(commentId) {
+  replyToId = commentId;
+  document.getElementById("replyingLabel").textContent =
+    "YOU ARE REPLYING TO A COMMENT";
+  document.getElementById("replyingLabel").classList.remove("hidden");
+  document.getElementById("cancelReplyButton").classList.remove("hidden");
+  document.getElementById("commentInput").placeholder = "Write your reply...";
+  document.getElementById("commentInput").focus();
+  document.getElementById("commentInput").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function cancelReply() {
+  replyToId = null;
+  document.getElementById("replyingLabel").classList.add("hidden");
+  document.getElementById("cancelReplyButton").classList.add("hidden");
+  document.getElementById("commentInput").placeholder = "What's your take on this case?";
+}
+
+async function postComment() {
+  if(!currentCase) return;
+
+  if(!verdictUserId) {
+    alert("Your anonymous account is still connecting. Please try again.");
+    return;
+  }
+
+  if(currentCase.sample) {
+    alert("Comments can be posted on published community cases, not demo cases.");
+    return;
+  }
+
+  const input = document.getElementById("commentInput");
+  const commentText = input.value.trim();
+
+  if(!commentText) {
+    alert("Please write a comment first.");
+    return;
+  }
+
+  if(commentText.length > 1000) {
+    alert("Comments must be 1,000 characters or less.");
+    return;
+  }
+
+  const button = document.getElementById("postCommentButton");
+  button.disabled = true;
+  button.textContent = "POSTING...";
+
+  const commentData = {
+    case_id:currentCase.id,
+    user_id:verdictUserId,
+    comment:commentText,
+    parent_id:replyToId
+  };
+
+  const {error} = await verdictSupabase
+    .from("case_comments")
+    .insert([commentData]);
+
+  button.disabled = false;
+  button.textContent = "POST COMMENT";
+
+  if(error) {
+    console.error("Comment error:",error.message);
+    alert("Your comment could not be posted. Please try again.");
+    return;
+  }
+
+  input.value = "";
+  cancelReply();
+  await loadComments(currentCase.id);
+}
+
+document.getElementById("caseForm").addEventListener("submit",async e => {
   e.preventDefault();
 
-  if (!verdictUserId) {
+  if(!verdictUserId) {
     alert("Please wait while your anonymous account connects.");
     return;
   }
@@ -626,7 +775,7 @@ document.getElementById("caseForm").addEventListener("submit", async e => {
   const category = document.getElementById("caseCategory").value;
   const story = document.getElementById("caseStory").value.trim();
 
-  if (!title || !story) {
+  if(!title || !story) {
     alert("Please complete all fields.");
     return;
   }
@@ -635,20 +784,15 @@ document.getElementById("caseForm").addEventListener("submit", async e => {
   submitButton.disabled = true;
   submitButton.textContent = "SUBMITTING...";
 
-  const { error } = await verdictSupabase
+  const {error} = await verdictSupabase
     .from("case_submissions")
-    .insert([{
-      title,
-      category,
-      story,
-      status: "pending"
-    }]);
+    .insert([{title,category,story,status:"pending"}]);
 
   submitButton.disabled = false;
   submitButton.textContent = "SUBMIT CASE";
 
-  if (error) {
-    console.error("Submission error:", error.message);
+  if(error) {
+    console.error("Submission error:",error.message);
     alert("Your case could not be submitted. Please try again.");
     return;
   }
@@ -658,13 +802,10 @@ document.getElementById("caseForm").addEventListener("submit", async e => {
   hideForm();
 });
 
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate",() => {
   const caseId = new URLSearchParams(window.location.search).get("case");
-  if (caseId) {
-    openCase(caseId, false);
-  } else {
-    showHome();
-  }
+  if(caseId) openCase(caseId,false);
+  else showHome();
 });
 
 async function startApp() {
@@ -673,14 +814,13 @@ async function startApp() {
   try {
     await ensureAnonymousUser();
     await loadApprovedCases();
-  } catch (error) {
-    console.error("App startup error:", error.message);
+  } catch(error) {
+    console.error("App startup error:",error.message);
     alert("We couldn't connect your anonymous visitor account. Please refresh.");
   }
 }
 
 startApp();
 </script>
-
 </body>
 </html>
