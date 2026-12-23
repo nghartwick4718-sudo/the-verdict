@@ -978,13 +978,7 @@ async function unblockUser(userId) {
 
   await unblockUser(userId);
 }
-}
-  alert("User blocked successfully.");
 
-  if (currentCase) {
-    await loadComments(currentCase.id);
-  }
-}
 async function toggleCommentReaction(commentId,reactionType) {
   if(!verdictUserId) {
     alert("Please wait while your anonymous account connects.");
