@@ -30,6 +30,7 @@ header {
 .logo span {color:var(--green);}
 main {max-width:1000px;margin:auto;padding:35px 20px;}
 h1 {font-size:32px;}
+h2 {margin-top:30px;}
 .muted {color:var(--muted);line-height:1.5;}
 .panel {
   background:var(--panel);
@@ -53,6 +54,9 @@ h1 {font-size:32px;}
   padding:14px;
   border-radius:7px;
   margin:12px 0;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 button {
   cursor:pointer;
@@ -78,13 +82,18 @@ button {
 
 <main>
   <h1>ADMIN MODERATION</h1>
-  <p class="muted">Private report review and community moderation.</p>
+  <p class="muted">Private case review and community moderation.</p>
 
   <section class="panel">
     <div id="message">Checking administrator access...</div>
-    <button id="refreshButton" class="primary hidden" onclick="loadReports()">
-      REFRESH REPORTS
+    <button id="refreshButton" class="primary hidden" onclick="loadDashboard()">
+      REFRESH DASHBOARD
     </button>
+  </section>
+
+  <section id="casesArea" class="hidden">
+    <h2>PENDING CASE SUBMISSIONS</h2>
+    <div id="casesList"></div>
   </section>
 
   <section id="reportsArea" class="hidden">
@@ -116,7 +125,7 @@ async function checkAdmin() {
 
   if(error || !data.session) {
     showMessage(
-      "No active visitor session found. Open THE VERDICT in the same browser where you created your admin account, then return to /admin.html."
+      "No active session found. Open THE VERDICT in the same browser where you created your admin account, then return here."
     );
     return;
   }
@@ -135,18 +144,118 @@ async function checkAdmin() {
     return;
   }
 
- if(!admin) {
-  showMessage(
-    "ACCESS DENIED. Your current user ID is: " + adminUserId
-  );
-  return;
-}
+  if(!admin) {
+    showMessage("ACCESS DENIED. This account is not an administrator.");
+    return;
+  }
 
   showMessage("Administrator access verified.");
+
   document.getElementById("refreshButton").classList.remove("hidden");
+  document.getElementById("casesArea").classList.remove("hidden");
   document.getElementById("reportsArea").classList.remove("hidden");
 
+  await loadDashboard();
+}
+
+async function loadDashboard() {
+  await loadPendingCases();
   await loadReports();
+}
+
+async function loadPendingCases() {
+  const list = document.getElementById("casesList");
+  list.textContent = "Loading pending cases...";
+
+  const {data:cases,error} = await db
+    .from("case_submissions")
+    .select("id,title,story,category,status,created_at")
+    .eq("status","pending")
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    console.error("Pending cases error:",error);
+    list.textContent =
+      "Could not load pending cases. Check the admin SELECT permission in Supabase.";
+    return;
+  }
+
+  if(!cases || cases.length === 0) {
+    list.textContent = "No pending case submissions.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  for(const item of cases) {
+    const card = document.createElement("article");
+    card.className = "report";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title || "Untitled case";
+
+    const info = document.createElement("div");
+    info.className = "meta";
+    info.textContent =
+      "Category: " + (item.category || "Not specified") +
+      " | Submitted: " +
+      (item.created_at ? new Date(item.created_at).toLocaleString() : "Unknown");
+
+    const story = document.createElement("div");
+    story.className = "content";
+    story.textContent = item.story || "No story provided.";
+
+    const approveButton = document.createElement("button");
+    approveButton.className = "primary";
+    approveButton.textContent = "APPROVE CASE";
+    approveButton.addEventListener("click",() =>
+      moderateCase(item.id,"approved")
+    );
+
+    const rejectButton = document.createElement("button");
+    rejectButton.className = "danger";
+    rejectButton.textContent = "REJECT CASE";
+    rejectButton.addEventListener("click",() =>
+      moderateCase(item.id,"rejected")
+    );
+
+    card.append(heading,info,story,approveButton,rejectButton);
+    list.appendChild(card);
+  }
+}
+
+async function moderateCase(caseId,newStatus) {
+  const action = newStatus === "approved" ? "approve" : "reject";
+
+  if(!confirm("Are you sure you want to " + action + " this case?")) {
+    return;
+  }
+
+  const {data,error} = await db
+    .from("case_submissions")
+    .update({status:newStatus})
+    .eq("id",caseId)
+    .eq("status","pending")
+    .select("id");
+
+  if(error) {
+    console.error(error);
+    alert("Could not update the case. Please check the admin permissions.");
+    return;
+  }
+
+  if(!data || data.length === 0) {
+    alert("The case was not updated. It may have already been reviewed.");
+    await loadDashboard();
+    return;
+  }
+
+  alert(newStatus === "approved"
+    ? "Case approved. The AI Judge will process it."
+    : "Case rejected."
+  );
+
+  await loadDashboard();
 }
 
 async function loadReports() {
@@ -160,7 +269,7 @@ async function loadReports() {
 
   if(error) {
     console.error(error);
-    list.textContent = "Could not load reports. Check the Supabase permissions.";
+    list.textContent = "Could not load reports. Check Supabase permissions.";
     return;
   }
 
@@ -179,7 +288,7 @@ async function loadReports() {
 
     const heading = document.createElement("h3");
     heading.textContent =
-      report.target_type.toUpperCase() + " REPORT";
+      (report.target_type || "CONTENT").toUpperCase() + " REPORT";
 
     const info = document.createElement("div");
     info.className = "meta";
@@ -187,10 +296,12 @@ async function loadReports() {
       "Submitted: " + new Date(report.created_at).toLocaleString();
 
     const reason = document.createElement("p");
-    reason.textContent = "Reason: " + report.reason.replaceAll("_"," ");
+    reason.textContent =
+      "Reason: " + (report.reason || "Not specified").replaceAll("_"," ");
 
     const details = document.createElement("p");
-    details.textContent = "Additional details: " + (report.details || "None provided");
+    details.textContent =
+      "Additional details: " + (report.details || "None provided");
 
     const content = document.createElement("div");
     content.className = "content";
@@ -205,17 +316,9 @@ async function loadReports() {
       if(caseError) {
         content.textContent = "Could not load the reported case.";
       } else if(caseData) {
-        const title = document.createElement("strong");
-        title.textContent = caseData.title;
-
-        const story = document.createElement("p");
-        story.textContent = caseData.story;
-
-        const status = document.createElement("div");
-        status.className = "meta";
-        status.textContent = "Case status: " + caseData.status;
-
-        content.append(title,story,status);
+        content.textContent =
+          caseData.title + "\n\n" +
+          caseData.story + "\n\nCase status: " + caseData.status;
 
         if(caseData.status === "approved") {
           const rejectButton = document.createElement("button");
@@ -229,31 +332,31 @@ async function loadReports() {
       } else {
         content.textContent = "The reported case is no longer available.";
       }
-} else if(report.target_type === "comment" && report.comment_id) {
-  const {data:commentData,error:commentError} = await db
-    .from("case_comments")
-    .select("id,comment,case_id")
-    .eq("id",report.comment_id)
-    .maybeSingle();
 
-  if(commentError) {
-    content.textContent = "Could not load the reported comment.";
-  } else if(commentData) {
-    content.textContent = commentData.comment;
+    } else if(report.target_type === "comment" && report.comment_id) {
+      const {data:commentData,error:commentError} = await db
+        .from("case_comments")
+        .select("id,comment,case_id")
+        .eq("id",report.comment_id)
+        .maybeSingle();
 
-    const removeButton = document.createElement("button");
-    removeButton.className = "danger";
-    removeButton.textContent = "REMOVE COMMENT";
+      if(commentError) {
+        content.textContent = "Could not load the reported comment.";
+      } else if(commentData) {
+        content.textContent = commentData.comment;
 
-    removeButton.addEventListener("click",() =>
-      removeComment(report.id,commentData.id)
-    );
+        const removeButton = document.createElement("button");
+        removeButton.className = "danger";
+        removeButton.textContent = "REMOVE COMMENT";
+        removeButton.addEventListener("click",() =>
+          removeComment(report.id,commentData.id)
+        );
+        card.appendChild(removeButton);
+      } else {
+        content.textContent = "The reported comment is no longer available.";
+      }
+    }
 
-    card.appendChild(removeButton);
-  } else {
-    content.textContent = "The reported comment is no longer available.";
-  }
-}
     const reviewedButton = document.createElement("button");
     reviewedButton.className = "primary";
     reviewedButton.textContent = "MARK REVIEWED";
@@ -281,6 +384,7 @@ async function loadReports() {
     list.appendChild(card);
   }
 }
+
 async function removeComment(reportId,commentId) {
   const confirmed = confirm(
     "Remove this comment from public view? It will be replaced with a moderator-removal notice."
@@ -314,6 +418,7 @@ async function removeComment(reportId,commentId) {
   alert("Comment removed successfully.");
   await loadReports();
 }
+
 async function updateReport(reportId,newStatus) {
   const {error} = await db
     .from("content_reports")
